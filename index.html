@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>유튜브 지식 노트</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --red: #C0392B;
+  --amber: #9A5B06;
+  --green: #1E7A46;
+  --cat-1: #1E7A46;
+  --pad: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF8A80;
+    --amber: #F2C14E;
+    --green: #63D08F;
+    --cat-1: #63D08F;
+  }
+}
+@media (min-width: 640px) {
+  :root { --pad: 24px; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  min-height: 100dvh;
+}
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; border-radius: 6px; }
+body.lb-open { overflow: hidden; }
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ---------- 목록 화면 ---------- */
+.top {
+  padding-top: calc(14px + env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-title {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.tabs, .chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  min-width: 0;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 2px var(--pad);
+  scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+.tab, .chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.chip { padding: 0 14px; font-size: 14px; font-weight: 500; }
+.tab:active, .chip:active { transform: scale(.97); }
+.tab[aria-selected="true"], .chip[aria-pressed="true"] {
+  background: var(--key);
+  color: var(--on-key);
+}
+.tab .cnt { font-weight: 500; opacity: .7; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--quiet);
+  flex: 0 0 auto;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 6px 0 14px;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--quiet);
+  min-width: 0;
+}
+.search-field:focus-within { box-shadow: 0 0 0 2px var(--key); }
+.search-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 11px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.search-field input::placeholder { color: var(--faint); }
+.search-field input::-webkit-search-cancel-button,
+.search-field input::-webkit-search-decoration { display: none; -webkit-appearance: none; }
+.clear-btn {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  color: var(--quiet);
+  flex: 0 0 auto;
+  transition: transform .12s ease-out;
+}
+.clear-btn:active { transform: scale(.94); }
+
+.result-line {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--quiet);
+  min-height: 18px;
+  padding: 0 2px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+@media (min-width: 720px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (min-width: 1060px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.cover-btn {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--fill);
+  overflow: hidden;
+  transition: transform .12s ease-out;
+}
+.cover-btn:active { transform: scale(.985); }
+.cover-btn img { width: 100%; height: 100%; object-fit: cover; }
+.cover-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / .72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  min-width: 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  line-height: 1.3;
+}
+.card-title { font-size: 17px; line-height: 1.38; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.title-btn { display: block; width: 100%; text-align: left; font: inherit; letter-spacing: inherit; min-height: 44px; }
+.card-meta { font-size: 13px; color: var(--quiet); line-height: 1.4; }
+.card-blurb { font-size: 14.5px; line-height: 1.55; color: var(--text); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.cap-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.cap-count .glyph { width: 16px; height: 16px; }
+.toggles { display: flex; gap: 6px; }
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform .12s ease-out, color .15s ease-out;
+}
+.toggle .glyph { width: 18px; height: 18px; }
+.toggle:active { transform: scale(.96); }
+.toggle.star[aria-pressed="true"] { color: var(--amber); }
+.toggle.star[aria-pressed="true"] .glyph { fill: currentColor; }
+.toggle.read[aria-pressed="true"] { color: var(--green); }
+
+.empty {
+  margin: 14px 0 4px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  background: var(--card);
+  text-align: center;
+}
+.empty-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.empty-text { font-size: 14px; line-height: 1.6; color: var(--quiet); }
+.empty-btn {
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .12s ease-out;
+}
+.empty-btn:active { transform: scale(.97); }
+
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+  margin-top: 22px;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  font-size: 13px;
+  color: var(--quiet);
+}
+.page-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--quiet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page-foot .sep { color: var(--faint); }
+
+/* ---------- 상세 화면 ---------- */
+.detail-top {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--ground);
+  margin: 0 calc(var(--pad) * -1);
+  padding: calc(10px + env(safe-area-inset-top)) var(--pad) 8px;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: transform .12s ease-out;
+}
+.back-btn:active { transform: scale(.96); }
+
+.detail {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6px 0 calc(30px + env(safe-area-inset-bottom));
+}
+.detail > .kicker { margin-top: 6px; font-size: 13px; }
+.detail-title {
+  margin-top: 6px;
+  font-size: 24px;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.detail-meta { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .12s ease-out;
+}
+.btn-link:active { transform: scale(.97); }
+.btn-link.ghost { background: var(--card); color: var(--text); }
+.btn-link .glyph { width: 18px; height: 18px; }
+
+.conclusion {
+  margin-top: 16px;
+  padding: 16px 18px 18px;
+  border-radius: 20px;
+  background: var(--card);
+}
+.conclusion-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); margin-bottom: 6px; }
+.conclusion p { font-size: 16px; line-height: 1.62; font-weight: 600; letter-spacing: -.005em; color: var(--text); }
+
+.notice {
+  margin-top: 12px;
+  padding: 0 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--quiet);
+}
+
+.content-card {
+  margin-top: 14px;
+  padding: 4px 16px 22px;
+  border-radius: 20px;
+  background: var(--card);
+}
+.sec-title { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
+.content-card > .sec-title { padding: 16px 0 2px; }
+.block { margin-top: 20px; }
+.block-h { font-size: 16px; line-height: 1.45; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; text-wrap: balance; }
+.bullets { display: flex; flex-direction: column; gap: 7px; }
+.bullets li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 15px;
+  line-height: 1.62;
+}
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.bullets strong { font-weight: 700; }
+.note-line { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+
+.table-wrap {
+  margin: 10px 0 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border-radius: 12px;
+}
+.table-wrap:focus-visible { outline-offset: 2px; }
+.table-hint { margin: 6px 2px 0; font-size: 12px; line-height: 1.4; color: var(--quiet); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.52; }
+.tbl thead th {
+  text-align: left;
+  vertical-align: bottom;
+  padding: 8px 12px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tbl thead th:first-child { border-radius: 10px 0 0 10px; padding-left: 12px; }
+.tbl thead th:last-child { border-radius: 0 10px 10px 0; padding-right: 12px; }
+.tbl tbody th {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 10px 11px 12px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 72px;
+}
+.tbl td { padding: 11px 10px; vertical-align: top; color: var(--text); }
+.tbl td:last-child { padding-right: 12px; }
+
+.gallery-sec { margin-top: 24px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sec-hint { font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 760px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.shot { min-width: 0; }
+.shot-btn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--fill);
+  transition: transform .12s ease-out;
+}
+.shot-btn:active { transform: scale(.985); }
+.shot-btn img { width: 100%; height: 100%; object-fit: cover; }
+.shot figcaption { margin-top: 8px; padding: 0 2px; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+.shot-ts { color: var(--text); font-weight: 700; }
+
+.detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 6px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.detail-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--quiet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-foot .sep { color: var(--faint); }
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+/* ---------- 라이트박스 ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+}
+.lb-close {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .16);
+  color: #fff;
+  transition: transform .12s ease-out;
+}
+.lb-close:active { transform: scale(.94); }
+.lb-zoom {
+  display: flex;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .16);
+  overflow: hidden;
+}
+.lb-zoom button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255 255 255 / .8);
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.lb-zoom button[aria-pressed="true"] { background: #fff; color: #111214; }
+
+.lb-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lb-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: rgb(0 0 0 / .45);
+  color: #fff;
+  transition: transform .12s ease-out;
+}
+.lb-nav:active { transform: translateY(-50%) scale(.94); }
+.lb-prev { left: 8px; }
+.lb-next { right: 8px; }
+
+.lb-bottom {
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / .86);
+}
+.lb-pos, .lb-ts { color: #fff; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <!-- 목록 -->
+  <section id="listView">
+    <header class="top">
+      <h1 class="app-title">유튜브 지식 노트</h1>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="재생목록"></nav>
+      <div class="search-field">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="제목·채널·태그·본문 검색" aria-label="영상 검색">
+        <button type="button" id="clearSearch" class="clear-btn" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+      <p class="result-line" id="resultLine" aria-live="polite"></p>
+    </header>
+
+    <main id="cardList" class="card-grid" aria-label="영상 목록"></main>
+
+    <div id="emptyState" class="empty" hidden>
+      <p class="empty-title" id="emptyTitle"></p>
+      <p class="empty-text" id="emptyText"></p>
+      <button type="button" class="empty-btn" id="emptyBtn" hidden>검색·필터 지우기</button>
+    </div>
+
+  </section>
+
+  <!-- 상세 -->
+  <section id="detailView" hidden>
+    <div class="detail-top">
+      <button type="button" id="backBtn" class="back-btn" aria-label="목록으로">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg>목록
+      </button>
+    </div>
+    <article id="detailContent" class="detail"></article>
+  </section>
+</div>
+
+<!-- 라이트박스 -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="캡처 크게 보기" hidden>
+  <div class="lb-top">
+    <button type="button" id="lbClose" class="lb-close" aria-label="닫기">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+    </button>
+    <div class="lb-zoom" id="lbZoom" role="group" aria-label="확대 배율">
+      <button type="button" data-scale="1" aria-pressed="true">1x</button>
+      <button type="button" data-scale="2" aria-pressed="false">2x</button>
+      <button type="button" data-scale="3" aria-pressed="false">3x</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="" draggable="false">
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="이전 캡처">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+    </button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음 캡처">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+    </button>
+  </div>
+  <div class="lb-bottom" id="lbCaption" aria-live="polite"></div>
+</div>
+
+<script>
+/* =========================================================
+   유튜브 지식 노트 — 데이터
+   새 영상은 DATA.playlists[...].videos 에 붙이고,
+   캡처는 captures/ 폴더에 1920×1080 PNG 그대로 넣는다.
+   ========================================================= */
+const DATA = {
+  updated: '2026.12.22',
+  categories: [
+    { name: '투자·재테크', color: 'var(--cat-1)' }
+  ],
+  /* 공개 웹(GitHub Pages)판: 비공개 구글 드라이브 링크는 제외 */
+  playlists: [
+    {
+      id: 'wl',
+      label: '나중에 볼 동영상',
+      videos: [
+        /* ---------------- 01 ---------------- */
+        {
+          id: '01_isa', num: '01', category: '투자·재테크',
+          title: '🚨 ISA 만기되면 어디로 보내요?ㅣ개인종합자산관리계좌ㅣISA | 내용정정',
+          channel: '박곰희TV', meta: '', length: '30:19', date: '2025.08.24',
+          url: 'https://www.youtube.com/watch?v=-4tqIxeViZ4',
+          blurb: 'ISA 만기 자금 “세액공제 300만 원 + 안세공 2,700만 원” 분할은 통하지 않는다 — 수정안 2가지와 절충 결론',
+          summary: 'ISA 만기 자금을 “세액공제 300만 원 + 안세공 2,700만 원”으로 나눠 연금저축에 넣는 기존 안내는 통하지 않는다. 수정안 두 가지(크기 극대화 / 완전 구분)와 최종 결론(절충안)을 정리한다.',
+          tags: ['#투자', '#절세', '#연금저축', '#IRP', '#ISA', '#재테크'],
+          cover: 'captures/01_isa_0217.png',
+          blocks: [
+            { h: '① ‘4개의 통장’ 기본 구조와 월 최대 납입액', body: [
+              { t: 'table', min: 680, head: ['통장', '계좌', '월 최대 납입', '세액공제', '메모'], rows: [
+                ['통장 1', '연금저축 1', '월 50만 원', 'O', '세액공제 대상 연금저축'],
+                ['통장 2', '연금저축 2 (‘안세공’)', '월 75만 원', 'X', '세액공제 없는 연금저축 (과세이연)'],
+                ['통장 3', '저축 IRP', '월 25만 원', 'O', 'IRP도 세액공제 대상'],
+                ['통장 4', 'ISA', '월 167만 원 (연 최대 2,000만 원)', '—', '네 통장을 꽉 채우면 월 317만 원 수준']
+              ]},
+              { t: 'ul', items: [
+                '**우선순위**: 연금저축1·ISA가 **공동 1순위**(어리면 ISA, 나이가 있다고 느끼면 연금저축1) → 2순위 IRP → 3순위 안세공 연금저축.'
+              ]}
+            ]},
+            { h: '② 무엇이 정정됐나 (수정 전 안내의 오류)', body: [
+              { t: 'ul', items: [
+                '**종전 안내**: ISA 만기 자금 3,000만 원 중 300만 원은 세액공제 연금저축으로(추가 세액공제 10% = 300만 원 한도), 2,700만 원은 안세공 연금저축으로 옮긴 뒤, 이듬해 7월 ‘연금보험료 등 소득·세액공제 확인서’를 제출해 세공/안세공을 구분하면 된다고 안내.',
+                '**실제 확인 결과**: ISA→연금 전환 추가 세액공제는 10%를 온전히 받는 구조가 아니다.',
+                '300만 원을 넣어도 세액공제는 **10%인 30만 원만** 잡히고, 나머지 270만 원은 안세공(과세이연)으로 처리된다.',
+                '증권사 전산상 비과세 재원을 과세 재원으로 바꿀 수 없어(더 불리하게 전산을 짜지 않음) 이 구분은 불가능.',
+                '**결과**: 추가 세액공제 300만 원(원금 3,000만 원 한도)을 다 받으려던 목적이 달성되지 않는다.',
+                '저자는 책·기존 영상의 내용을 정정했고, 이후 인쇄분에는 수정 내용을 반영.'
+              ]}
+            ]},
+            { h: '③ 수정안 1 — ‘크기 극대화’ 전략 (간단함 우선)', body: [
+              { t: 'ul', items: [
+                'ISA 만기 자금 전액(예: 4,000만 원)을 세액공제 없는 연금저축2(안세공)로 그대로 이체.',
+                '**장점**: 정산·관리가 쉽다 / 연금 크기가 극대화된다.',
+                '**단점**: 안세공 계좌 안에 세액공제 받은 원금 300만 원이 조금씩 섞임.',
+                '**단점**: 나중에 세액공제 연금과 합산해 수령할 때 사적연금 연간 한도(현행 1,500만 원)에 걸릴 수 있음.'
+              ]}
+            ]},
+            { h: '④ 수정안 2 — ‘완전 구분’ 전략 (계좌 이름대로)', body: [
+              { t: 'ul', items: [
+                '예: ISA 만기 5,000만 원 → 세액공제 연금저축 3,000만 원 + 안세공 연금저축 2,000만 원.',
+                '두 계좌에 각각 10%가 잡히지만(300만 원·200만 원), 이듬해 7월 확인서 제출로 안세공 쪽 과세 처리를 날린다.',
+                '세액공제 연금저축에서 안세공 부분(2,700만 원)은 출금 — 증권사가 비과세 재원으로 확인해 바로 인출 가능한 경우가 많음.',
+                '**장점**: 세액공제/안세공이 완전히 구분돼 나중에 연금 수령이 편하다.',
+                '**단점**: 절차가 복잡하고, 인출 관리가 필요하며, 연금 크기 극대화는 어렵다.',
+                '**팁**: 인출 대신 ‘세액공제 이월공제’(최대 4년, 연 600만 원 한도)로 2,700만 원을 나눠 세액공제로 소진할 수 있다.'
+              ]}
+            ]},
+            { h: '⑤ 최종 결론(절충안)', body: [
+              { t: 'ul', items: [
+                '예: ISA 만기 8,000만 원 → 세액공제 연금저축 3,000만 원(300만 원까지 세액공제) + 안세공 연금저축 5,000만 원.',
+                '**세액공제 계좌**: 남은 2,700만 원을 이월 세액공제(최대 4년, 연 600만 원)로 채우고 세액공제를 소진. 이 기간이 끝날 무렵 다시 ISA 만기가 돌아온다.',
+                '**안세공 계좌**: 과세 재원으로 잡힌 300만 원은 이듬해 7월 ‘소득·세액공제 확인서’ 제출로 정리.',
+                '**참고**: 함께 출연한 패널은 단순함을 이유로 ‘만기 자금 전액 안세공 이체(크기 극대화)’를 택함(3년에 한 번 쌓이는 300만 원은 수익금이 쌓이는 것과 비슷하니 관리로 감당).',
+                '**노후 인출**: 세액공제 받은 연금(과세 대상)을 먼저 수령하고, 부족하면 제한이 없는 안세공 연금에서 인출.',
+                '안세공 계좌에 섞인 과세 재원이 언제 나오는지는 앱 집계로 확인(연 1,500만 원 초과 주의).'
+              ]}
+            ]},
+            { h: '한 장 비교 — 수정안 1 vs 수정안 2 vs 최종 절충안', body: [
+              { t: 'table', min: 620, head: ['전략', '핵심 구조', '장점', '단점·주의'], rows: [
+                ['수정안 1 / 크기 극대화', 'ISA 만기 전액 → 안세공 연금저축2 (예: 4,000만 원 전액)', '정산·관리 쉽다 / 연금 크기 극대화', '안세공 안에 세공 원금 300만 원이 섞임 / 사적연금 연간 한도(1,500만 원) 이슈 가능'],
+                ['수정안 2 / 완전 구분', 'ISA 5,000 → 세공 연금저축 3,000 + 안세공 2,000 (세공 300·200 각각 10% → 7월 확인서로 안세공 처리)', '세액공제/안세공 완전 구분 / 노후 수령이 편함', '절차 복잡·인출 관리 필요 / 연금 크기 극대화 어려움'],
+                ['최종 결론 / 절충안', 'ISA 8,000 → 세공 연금저축 3,000 + 안세공 5,000 / 남은 2,700은 이월 세액공제(최대 4년, 연 600만 원)로 소진', '세공 300만 원 + 이월공제 활용 / 안세공 300만 원은 7월 확인서로 정리', '이월공제 기간이 끝날 무렵 다시 ISA 만기 / 안세공 과세 재원은 앱 집계로 확인 필요']
+              ]}
+            ]}
+          ],
+          captures: [
+            { file: 'captures/01_isa_0217.png', ts: '2:17', caption: '‘4개의 통장’과 월 최대 납입액 판서' },
+            { file: 'captures/01_isa_0547.png', ts: '5:47', caption: '‘ISA 만기이전’ 수정 전 안내 도식' },
+            { file: 'captures/01_isa_1307.png', ts: '13:07', caption: '수정 후 ‘완전 구분’(수정안 2) 판서' },
+            { file: 'captures/01_isa_1850.png', ts: '18:50', caption: '‘수정버전 결론 — 크기 극대화’ 전략 판서' },
+            { file: 'captures/01_isa_2146.png', ts: '21:46', caption: '최종 결론(절충안) 판서' },
+            { file: 'captures/01_isa_2154.png', ts: '21:54', caption: '‘4개의 통장’ 최종 정리 화면' }
+          ]
+        },
+        /* ---------------- 02 ---------------- */
+        {
+          id: '02_janjan', num: '02', category: '투자·재테크',
+          title: '주식이 부동산보다 100배 더 좋은 이유',
+          channel: '김잔잔', meta: '구독자 19.9만 명 · 조회 19,223 · 좋아요 630', length: '11:34', date: '2025.08.24',
+          url: 'https://www.youtube.com/watch?v=l2_XgRBuszU',
+          extraLinks: [{ label: '김잔잔 2탄 영상 보기', url: 'https://youtu.be/6GDsv_3wRqg' }],
+          blurb: '부동산은 콘크리트 덩어리, 주식은 자본주의의 꽃 — “해야 한다(X)가 아니라 해야만 한다(O)”',
+          summary: '부동산은 콘크리트 덩어리이고 상승 이득은 기존 소유자에게만 간다. 주식은 아이디어와 자본을 이어 생산·혁신을 만드는 자본주의의 꽃이다. “주식 투자는 해야 한다(X)가 아니라 해야만 한다(O).”',
+          tags: ['#주식', '#부동산', '#자본주의', '#경제교양', '#재테크'],
+          cover: 'captures/02_janjan_0151.png',
+          blocks: [
+            { h: '① 부동산의 한계 (1:06–)', body: [
+              { t: 'table', min: 440, head: ['국가', '가계자산 중 부동산 비중', '메모'], rows: [
+                ['한국', '78% (차트 표기 78.6%)', '압도적 — 부동산에 자산이 쏠린 구조'],
+                ['미국', '28.5%', '1억 자산 중 2,800만 원 수준'],
+                ['일본', '37% (차트 표기 37.0%)', ''],
+                ['영국', '46% (차트 표기 46.2%)', ''],
+                ['중국', '65%', '']
+              ]},
+              { t: 'ul', items: [
+                '부동산은 본래 ‘집’(의식주)인데 투기 수단으로 변질되며 집값이 폭등 → 생활이 어려워짐.',
+                '사회초년생이 강남에서 월 300만 원을 벌어도 월세로 100만 원 이상이 나가는 사례.',
+                '저출산의 주요 결정 요인 중 하나가 ‘전년도 주택가격’ → “아무리 일해도 집을 살 수 없다”는 청년들의 좌절.',
+                '집값 상승의 이득은 건축업자와 기존 부동산 소유자(카르텔)에게만 돌아감 → 사회적 정의 관점에서도 부동산 투기 구조는 바람직하지 않다.'
+              ]}
+            ]},
+            { h: '② 주식의 원리와 장점 (4:15–)', body: [
+              { t: 'ul', items: [
+                '주식의 원리: 좋은 아이디어는 있지만 돈이 없는 청년 + 높은 수익을 원하는 은퇴 자산가·일반 투자자.',
+                '투자자가 자금을 대고 그 대가로 사업의 지분(주식)을 받는다.',
+                '대중의 자금 → 회사의 아이디어 실현 → 우리 삶의 발명품·서비스(삼양 불닭볶음면, 카카오톡, 햇반, 코카콜라, 제네시스, 아이폰, 자동차 등).',
+                '투자자·회사·사회 모두가 윈윈. 이 시스템이 인류의 수직 상승을 만들어냈고, 자본주의의 꽃이 주식이다.'
+              ]}
+            ]},
+            { h: '③ “국뽕이 차오르는 대목” (7:27–)', body: [
+              { t: 'ul', items: [
+                '삼성전자·현대차 같은 기업이 해외에서 외화를 벌어오고 세금을 내며 국가 부를 늘렸다.',
+                '주식 투자가 활성화되면 내 삶과 공동체의 질이 함께 올라가는 선순환이 생긴다.'
+              ]}
+            ]},
+            { h: '④ 한 줄 요약 (9:27–9:43)', body: [
+              { t: 'ul', items: [
+                '“부동산보다 비교할 필요 없이 주식 투자가 좋다. 주식 투자는 해야 한다(X)가 아니라, 나를 위해서 해야만 한다(O). 그래야 모두가 행복하다.”'
+              ]}
+            ]},
+            { h: '⑤ 다음 편 예고 (9:50–)', body: [
+              { t: 'ul', items: [
+                '주식이 부동산보다 ‘수익률’도 더 좋은지에 대한 이야기는 2탄에서 다룬다.',
+                '정부도 부동산에 몰린 자금을 주식으로 옮기려는 정책을 펴고 있다고 언급.'
+              ]},
+              { t: 'note', text: '2탄 영상 링크는 위의 ‘김잔잔 2탄 영상 보기’ 버튼에서 열 수 있어요.' }
+            ]}
+          ],
+          captures: [
+            { file: 'captures/02_janjan_0151.png', ts: '1:51', caption: '가계자산 중 부동산 비중 차트' },
+            { file: 'captures/02_janjan_0616.png', ts: '6:16', caption: '‘우리 삶의 많은 발명품들’ 화면' },
+            { file: 'captures/02_janjan_0943.png', ts: '9:43', caption: '‘한 줄 요약’ 화면' }
+          ]
+        },
+        /* ---------------- 03 ---------------- */
+        {
+          id: '03_supe', num: '03', category: '투자·재테크',
+          title: '“버핏지수 210% 최대치” S&P500보다 강력한 이유는 이겁니다!',
+          channel: '수페TV', meta: '', length: '17:36', date: '2025.08.12',
+          url: 'https://www.youtube.com/watch?v=He4T_KDlRcY',
+          blurb: '버핏의 현금 3,470억 달러(역대 최대)는 원칙의 결과 — 원칙 5가지, 버핏지수 210%·S&P500 PER 29.49배',
+          summary: '워런 버핏의 현금 3,470억 달러(역대 최대)는 ‘위기 예측’이 아니라 평생의 투자 원칙이 만든 결과다. 투자 원칙 5가지, 버핏지수 210%·S&P500 PER 29.49배, 자산배분 대안 ETF를 정리한다.',
+          tags: ['#미국주식', '#버핏', '#버핏지수', '#S&P500', '#ETF', '#자산배분'],
+          cover: 'captures/03_supe_0426.png',
+          blocks: [
+            { h: '① 버핏, 현금 3,470억 달러(약 482조 원) 쌓은 이유', body: [
+              { t: 'ul', items: [
+                '규모: 체코 GDP 정도, 한국 성인에게 1,138만 원씩 줄 수 있는 금액, 삼성전자+현대차+SK 합산 수준.',
+                '2024년 한 해 1,340억 달러 어치 주식 매도.',
+                '애플 6억 주(평균 190달러, 현재 229달러 → 20% 싸게 매도), 뱅크오브아메리카 지분 30%+ (평균 41달러, 현재 46달러).',
+                '현금 비중이 버크셔 총자산의 30% → 1990년 이후 34년 만에 최고. 절대액으로는 역대 최대.',
+                '현금도 단기 국채 등으로 운용해 연 5% → 연 174억 달러(약 23조 원) 이자 수익.',
+                '2008년 금융위기 때 골드만삭스 50억 달러, 제너럴다이내믹스 30억 달러 투자 → 공포 때 과감히 투자.',
+                '해석: 시장이 과열되고 매력적인 투자처가 없으니 “예측하지 말고, 좋은 기업을 적정가에 사고, 매수 가치가 없으면 현금으로 기다린다”는 원칙의 결과다.'
+              ]}
+            ]},
+            { h: '② 워런 버핏 투자 원칙 5가지 (책 《워런 버핏 삶의 원칙》 기반)', body: [
+              { t: 'table', min: 560, head: ['#', '원칙', '핵심 근거·사례'], rows: [
+                ['1', '장기 보유하라', '코카콜라 1988년부터 36년, 아메리칸 익스프레스를 1964년부터 60년 넘게 보유. 80년간 매달 10만 원을 S&P500에 투자하면 원금 9,600만 원 → 총자산 1억 4,200만 원(복리). 버핏 자산의 절반 이상이 80세 이후에 쌓였다. SPY(1993), QQQ(1999), VOO(2010) — 버핏이 투자하던 시기엔 지수 ETF가 없었다. 버핏의 유언장: 자산 90%는 S&P500 인덱스 ETF, 10%는 국채'],
+                ['2', '이해하는 기업에만 투자하라', '애플은 기술주가 아닌 브랜드 충성도 높은 소비재로 판단. 이해하지 못하는 기업·복잡한 파생상품은 절대 투자하지 않는다'],
+                ['3', '빚 없는 투자', '레버리지를 도박으로 간주. 버크셔 부채비율 12%로 동종 업계보다 10%p 낮다'],
+                ['4', '스스로 생각하라', '월가 애널리스트 의견은 거의 무시. 2022년 애플 폭락 때 추가 매수'],
+                ['5', '기회가 없을 때는 현금으로 대기하라', '“절대 돈을 잃지 마라”와 같다. 초보자는 경험을 쌓고, 숙련된 투자자는 기회를 기다릴 줄 알아야 한다']
+              ]},
+              { t: 'note', text: '자산증가 타임라인 — 11세(1942년) · 32세(1962년) · 48세(1978년) · 56세(1986년) · 65세(1995년), 65세(1995년)에야 ETF 등장.' },
+              { t: 'note', text: '장기 성과 — 버크셔 1,998.87% vs S&P500 745.88% (Investing.com).' }
+            ]},
+            { h: '③ 자산배분 대안 ETF', body: [
+              { t: 'table', min: 480, head: ['ETF', '구조·특징', '장단점'], rows: [
+                ['AOK · AOA · AOR', '채권 30·주식 70% 같은 구조 ETF — 비율에 따라 AOK·AOA·AOR (요즘은 7:3 구조가 인기)', '자산배분을 알아서 유지'],
+                ['GAA', '주식·채권·대체자산·현금 4가지 자산을 상황에 따라 10% 정도 유동적으로 배분', '4월 폭락장에서 방어력이 좋았지만, 강세장에선 상승 모멘텀이 부족하다는 단점. 2025년 차트: GAA 8.15% vs S&P500 7.42%']
+              ]}
+            ]},
+            { h: '④ 지금 시장의 밸류에이션', body: [
+              { t: 'table', min: 580, head: ['지표', '현재', '비교·기준'], rows: [
+                ['버핏 인디케이터 (미국 시가총액 ÷ GDP)', '210%, 사상 최대', '과거 평균 대비 +2 표준편차 이상. 2000년 닷컴버블 150%, 2008년 금융위기 직전 약 100%. (출처 currentmarketvaluation.com)'],
+                ['S&P500 평균 PER', '29.49배 (2021년 1월 이후 최고 수준)', '역사적 평균 16배, 최근 10년 평균 24.7배. 차트상 2020–21년 정점 40.96배 (출처 gurufocus)'],
+                ['개별 종목 PER', '팔란티어 PER 200+ · 테슬라 100+', '‘안전마진’을 찾기 어렵다'],
+                ['버크셔 자사주 매입', '작년 2분기 3억 4,500만 달러를 끝으로 중단', '해석 3가지: ① 버크셔도 더 이상 저평가가 아니다 ② 더 좋은 기회를 위해 현금을 아낀다 ③ 후임자 포트폴리오 재구성 여유']
+              ]}
+            ]},
+            { h: '⑤ 버핏의 최근 움직임', body: [
+              { t: 'ul', items: [
+                '2024년 4분기 콘스텔레이션 브랜드(코로나 맥주·몬다 와인) 신규 매수 → 2025년 1분기 두 배 이상 확대(멕시코 관세로 약세인 틈을 기회로).',
+                '금융주 축소: 시티그룹 전량 매각, 뱅크오브아메리카·캐피탈원 지분 축소(금리 인하 시 은행 수익성 악화 대비).'
+              ]}
+            ]},
+            { h: '⑥ 핵심 메시지', body: [
+              { t: 'ul', items: [
+                '“가격은 당신이 지불한 것이고, 가치는 당신이 얻는 것이다.”',
+                '버핏은 경험한 8번의 위기마다 쌓아둔 현금을 활용했다. 위기는 반드시 오지만 언제인지는 모른다 → 현금과 인내가 궁극의 무기.',
+                '꼭 현금 100%가 되라는 이야기는 아니다. 여전히 애플·코카콜라·아멕스 같은 우량 기업은 장기 보유 중이며, 신규 투자에만 신중한 것.'
+              ]}
+            ]}
+          ],
+          captures: [
+            { file: 'captures/03_supe_0426.png', ts: '4:26', caption: '‘1. 장기 보유하라’ — 코카콜라 36년, 아메리칸 익스프레스 60년' },
+            { file: 'captures/03_supe_0607.png', ts: '6:07', caption: '‘워런버핏의 자산증가 타임라인’' },
+            { file: 'captures/03_supe_0848.png', ts: '8:48', caption: '버크셔 vs S&P500 누적 수익률' },
+            { file: 'captures/03_supe_0948.png', ts: '9:48', caption: 'GAA vs S&P500 2025년 차트 비교' },
+            { file: 'captures/03_supe_1036.png', ts: '10:36', caption: '‘Buffett Indicator’ 차트' },
+            { file: 'captures/03_supe_1053.png', ts: '10:53', caption: '‘S&P500 PE Ratio’ 차트' }
+          ]
+        },
+        /* ---------------- 04 ---------------- */
+        {
+          id: '04_migwa', num: '04', category: '투자·재테크',
+          title: '지금 안사면 못사는겁니다.',
+          channel: '미과장', meta: '구독자 17.3만 명 · 조회 8.4만 회 · 좋아요 1,994', length: '4:18', date: '2025.04.22',
+          url: 'https://www.youtube.com/watch?v=bxahtlowvqA',
+          blurb: '2025년 4월 관세 충격 폭락 = 유동성(M2) 대비 버블 해소 + 경기사이클상 매수 기회',
+          summary: '2025년 4월 관세 충격 폭락을 “유동성(M2) 대비 주식 고평가 버블 해소 + 경기사이클상 매수 기회”로 해석하고, 본인 매수 내역(빅테크·엔비디아·테슬라·S&P500·TLT 등)을 공개한 시황·포트폴리오 영상이다.',
+          notice: '※ 영상 후반부는 ‘미과장 투자상사’ 유료 멤버십·공채 모집 홍보 구간입니다. 아래 정리는 시황·매수 내역·철학 부분만 정리했습니다.',
+          tags: ['#미국주식', '#유동성', '#경기사이클', '#관세', '#빅테크', '#포트폴리오'],
+          cover: 'captures/04_migwa_0028.png',
+          blocks: [
+            { h: '① 프레임: 유동성(M2) → 주식', body: [
+              { t: 'ul', items: [
+                '“시장이 폭락(2019년으로 회귀)했는데 돈은 7.7조 달러 더 풀렸다.” M2(유동성)와 S&P500 차트를 겹쳐 제시.',
+                '유동성이 늘면 주식도 오르고, 유동성이 폭락하면 주식도 폭락한다.',
+                '최근 1년은 유동성보다 주식이 훨씬 많이 올라 고평가 버블이 생겼고, 이번 폭락으로 드디어 유동성과 다시 같이 가게 됐다.'
+              ]}
+            ]},
+            { h: '② 경기사이클과 관세', body: [
+              { t: 'ul', items: [
+                '트럼프가 관세로 버블을 미리 빼고, 2026년 11월 3일 중간선거까지 다시 주가를 올리려 한다는 해석. 지금은 연준이 금리를 내려줄 상황이 아니다.',
+                '러우 전쟁과 관세 전쟁의 사이클은 같다: 버블 → 전쟁 → 물가 상승 → 금리 인상 → 경기 침체 → 물가 하락 → 버블 제거 → 금리 인하 → 주식 재상승.',
+                '지금은 금리 대신 관세로 침체를 유도하는 단계: 버블 제거 → 수요 감소 → 물가 하락 → 연준 금리 인하 → 주식 급등 예상 → **지금이 기회**라는 주장.'
+              ]},
+              { t: 'table', min: 500, head: ['구분', '2022년 — 러우전쟁', '2025년 — 관세전쟁'], rows: [
+                ['흐름', '버블·물가상승 → 경기침체·금리인상 → 금리인하·버블진입', '관세전쟁 → 경기침체 → 금리인하 (버블·금리인하 X → 경기침체·금리인하 O)']
+              ]}
+            ]},
+            { h: '③ 미과장의 포지션 (2025년 4월 기준)', body: [
+              { t: 'ul', items: [
+                'S&P500·빅테크 모두 저평가 판단 → 저점에서 더 강하게, 더 크게 매수.',
+                '미래 주도주는 **엔비디아와 테슬라**: 저점에서 강하게 진입. 가장 큰 비중은 빅테크와 S&P500.',
+                '소량: 캐시우드 관련, 바이오, 양자컴퓨터, 비트코인.'
+              ]}
+            ]},
+            { h: '④ 현금·채권 운용', body: [
+              { t: 'ul', items: [
+                '현금은 필수지만 “그냥 현금은 안 된다” — 연 4.8% 배당을 주는 현금성 자산으로 현금 비중을 채운다. (배당 현금을 챙긴 경우와 안 챙긴 경우 10년 수익률 차이 40%p)',
+                '채권은 “마지막을 위한 카드”: TLT ETF 분할 매수 중. 데드라인은 2025년 6월 19일 FOMC 금리 인하.'
+              ]}
+            ]},
+            { h: '⑤ 투자 철학', body: [
+              { t: 'ul', items: [
+                '시계열을 길게 잡는 투자자. 전체 자산을 투자하되 현금·채권으로 안전판을 둔다.',
+                '“젊기 때문에 리스크를 감수할 수 있다, 저점에서 강하게 크게 들어간다.”',
+                '후반부: ‘미과장 투자상사’(런치 브리핑·리서치·투자쿠키·미래전략실·머니클럽) 멤버십 및 공채 1기 모집 홍보.'
+              ]}
+            ]}
+          ],
+          captures: [
+            { file: 'captures/04_migwa_0028.png', ts: '0:28', caption: '‘2022년–2023년 유동성▼ → 주식▼’ — M2·S&P500 차트' },
+            { file: 'captures/04_migwa_0113.png', ts: '1:13', caption: '‘러우전쟁’ 사이클 차트' },
+            { file: 'captures/04_migwa_0128.png', ts: '1:28', caption: '2022년 러우전쟁 vs 2025년 관세전쟁' },
+            { file: 'captures/04_migwa_0143.png', ts: '1:43', caption: '‘기회’ — S&P500·빅테크 차트' },
+            { file: 'captures/04_migwa_0153.png', ts: '1:53', caption: '‘저점에서 더 강하게 진입 — 엔비디아 / 테슬라’' },
+            { file: 'captures/04_migwa_0243.png', ts: '2:43', caption: '‘TLT ETF 분할매수 실시’' }
+          ]
+        },
+        /* ---------------- 05 ---------------- */
+        {
+          id: '05_jamtoori', num: '05', category: '투자·재테크',
+          title: '서울아파트 팔고 SCHD+QLD 추가매수 시작합니다',
+          channel: '잼투리', meta: '구독자 25.4만 명 · 조회 254,604 · 좋아요 4,807', length: '12:16', date: '2025.04.17',
+          url: 'https://www.youtube.com/watch?v=6vThsHl0AEE',
+          blurb: '서울 아파트 3.3억 원으로 SCHD 90% + QLD 10% 분할 매수 시작 — 밸류에이션·변동성 리스크, 제주 이주',
+          summary: '서울 아파트를 판 3.3억 원으로 SCHD 90%(3억, 15주·3개월)와 QLD 10%(3천만 원, 30주·6개월) 분할 매수를 시작하며, 밸류에이션·변동성 리스크와 제주 이주·배당 파이어 시작을 기록한 영상이다.',
+          tags: ['#미국주식', '#SCHD', '#QLD', '#배당투자', '#파이어족', '#은퇴', '#제주이주'],
+          cover: 'captures/05_jamtoori_0113.png',
+          blocks: [
+            { h: '① 실행 내역 (2025-04-16 시작)', body: [
+              { t: 'ul', items: [
+                '서울 아파트 매도 완료 → SCHD+QLD 추가 매수 시작. 4월 16일 18:50, 배투모(커뮤니티)에 인증글 게시.',
+                '이전 영상에서 두 종목에 5년째 투자 중이라고 밝혔고, 그때만 해도 SCHD는 50% 가까이, QLD는 130% 정도 올라 있었는데 최근 많이 떨어졌다.',
+                '1주차 매수: SCHD 2,000만 원 + QLD 100만 원 = 2,100만 원. 나머지 대기 자금은 MMF에 예치.'
+              ]},
+              { t: 'note', text: '전체 추가 매수 계획(총 3.3억 원)' },
+              { t: 'table', min: 620, head: ['종목', '비중', '금액', '기간', '주간 매수', '횟수'], rows: [
+                ['SCHD', '약 90%', '3억 원', '2025-04-16 – 07-23 (약 3개월)', '매주 2,000만 원', '15주'],
+                ['QLD', '약 10%', '3천만 원', '2025-04-16 – 11-05 (약 6개월)', '매주 100만 원', '30주'],
+                ['합계', '100%', '3.3억 원', '—', '—', '—']
+              ]},
+              { t: 'ul', items: [
+                'SCHD는 목표 현금흐름이 있어 3개월로 빠르게, 변동성이 큰 QLD는 6개월에 나눠서.'
+              ]}
+            ]},
+            { h: '② 리스크 관리', body: [
+              { t: 'ul', items: [
+                'QLD는 과거 -30% 하락이 일상이고, 최소 반토막은 각오해야 한다.',
+                'QLD 비중을 10%로 제한 → 반토막이 나도 전체 포트폴리오 손실은 -5%, 상장폐지도 -10% 수준.',
+                '“각자 감당할 수 있는 포트폴리오를 가져가라”는 원칙.',
+                '이미 35% 빠진 시점이라 리스크가 작다고 판단.'
+              ]}
+            ]},
+            { h: '③ 시장 밸류에이션', body: [
+              { t: 'ul', items: [
+                'S&P500 선행 PER 19배: 과거 10년 평균보다 높지만 과거 5년 평균보다 낮음.',
+                '나스닥 PER 23배: 과거 20년 대비 상위 25% 수준.',
+                'M7 고평가 논쟁, AI 버블 가능성 — 양쪽 의견이 있지만 “아무도 모른다”.',
+                'SCHD: 최근 최대 -16% 하락 후 -13% 수준 회복. 추가 매수를 시작하기엔 좋은 기회라는 견해. 최소 3년, 5년, 10년은 들고 가길 권고.'
+              ]},
+              { t: 'note', text: '밸류에이션 차트(Exhibit 30): Nasdaq 100 23x · Russell 2000 21x · S&P 500 19x · Equal-weight S&P 500 15x · S&P Midcap 400 13x — 20년 분포 대비 현재 NTM P/E (출처 Compustat·FactSet·IBES·Goldman Sachs Global Investment Research).' }
+            ]},
+            { h: '④ 자기반성: 계획과 달랐던 점', body: [
+              { t: 'ul', items: [
+                '이전 영상에서 “매도 후 하루–일주일 내 매수”라 호언 → 그 직후 급락(수익 인증글이 고점 신호였다는 농담).',
+                '“뚝배기가 깨져야 사람이 된다. 언제나 분할 매수를 잊지 말자.”'
+              ]}
+            ]},
+            { h: '⑤ 근황', body: [
+              { t: 'ul', items: [
+                '제주특별자치도로 이사, 배당 파이어족 시작(아내가 직장을 더 다니고 싶어 해 반파이어 상태).',
+                '러닝: 같은 페이스(5분 30초대)인데 심박수가 작년 130 → 최근 160. “심박수는 거짓말을 하지 않는다. 꾸준함이 중요하다.”',
+                `러닝 기록: 현재(어제) 10.01km · 평균 페이스 5'30" · 55:07 · 평균 심박수 158 vs 작년(2024.11.19) 13.23km · 5'34" · 1:13:36 · 평균 심박수 131.`,
+                '채널 면책: 특정 ETF·포트폴리오를 추천하지 않음.'
+              ]}
+            ]}
+          ],
+          captures: [
+            { file: 'captures/05_jamtoori_0113.png', ts: '1:13', caption: '‘분할매수 1회차 시작 — SCHD+QLD 3억 추가매수’ 게시글' },
+            { file: 'captures/05_jamtoori_0153.png', ts: '1:53', caption: '‘추가 매수 계획: 총 3.3억’ 타임라인' },
+            { file: 'captures/05_jamtoori_0445.png', ts: '4:45', caption: '‘SCHD, QLD’ 장기 차트 — 큰 돈 투자하기에 괜찮은 시점인가?' },
+            { file: 'captures/05_jamtoori_0500.png', ts: '5:00', caption: '‘Exhibit 30: US equity index P/E valuations vs. history’' },
+            { file: 'captures/05_jamtoori_0630.png', ts: '6:30', caption: 'SCHD 차트 — 최근 최대 -16% 후 -13%' },
+            { file: 'captures/05_jamtoori_1102.png', ts: '11:02', caption: '‘꾸준함이 생명’ — 러닝 기록 비교' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'job',
+      label: '취업하고 볼 것들',
+      emptyTitle: '아직 비어 있어요',
+      emptyText: '새 영상을 정리해 이 재생목록에 추가하면 여기에 바로 나타납니다.',
+      videos: []
+    },
+    {
+      id: 'like',
+      label: '좋아요 · 비음악',
+      emptyTitle: '아직 비어 있어요',
+      emptyText: '좋아요 표시한 동영상 중 음악 영상은 빼고 정리할 예정입니다.',
+      videos: []
+    }
+  ]
+};
+
+/* =========================================================
+   공통 유틸
+   ========================================================= */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+};
+const starKey = id => 'yt_star_' + id;
+const readKey = id => 'yt_read_' + id;
+const isStar = id => store.get(starKey(id)) === '1';
+const isRead = id => store.get(readKey(id)) === '1';
+
+const ALL_VIDEOS = DATA.playlists.flatMap(p => p.videos);
+function findVideo(id) { return ALL_VIDEOS.find(v => v.id === id) || null; }
+function catColor(name) {
+  const c = DATA.categories.find(x => x.name === name);
+  return c ? c.color : 'var(--quiet)';
+}
+
+function buildHay(v) {
+  const parts = [v.title, v.channel, v.date, v.length, v.category, v.blurb, v.summary, v.notice || '', v.tags.join(' ')];
+  v.blocks.forEach(b => {
+    parts.push(b.h);
+    b.body.forEach(it => {
+      if (it.t === 'ul') parts.push(it.items.join(' '));
+      else if (it.t === 'table') { parts.push(it.head.join(' ')); it.rows.forEach(r => parts.push(r.join(' '))); }
+      else if (it.t === 'note' || it.t === 'p') parts.push(it.text);
+    });
+  });
+  v.captures.forEach(c => parts.push(c.ts + ' ' + c.caption));
+  return parts.join(' ').toLowerCase().replace(/\*\*/g, '');
+}
+ALL_VIDEOS.forEach(v => { v._hay = buildHay(v); });
+
+/* =========================================================
+   상태 · DOM 참조
+   ========================================================= */
+const state = {
+  playlist: DATA.playlists[0].id,
+  query: '',
+  filter: '전체',
+  detailId: null,
+  lbIdx: 0
+};
+
+const listView = document.getElementById('listView');
+const detailView = document.getElementById('detailView');
+const tabsEl = document.getElementById('tabs');
+const chipsEl = document.getElementById('chips');
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearSearch');
+const resultLine = document.getElementById('resultLine');
+const cardList = document.getElementById('cardList');
+const emptyState = document.getElementById('emptyState');
+const emptyTitle = document.getElementById('emptyTitle');
+const emptyText = document.getElementById('emptyText');
+const emptyBtn = document.getElementById('emptyBtn');
+const detailContent = document.getElementById('detailContent');
+const backBtn = document.getElementById('backBtn');
+const lb = document.getElementById('lightbox');
+const lbStage = document.getElementById('lbStage');
+const lbImg = document.getElementById('lbImg');
+const lbCaption = document.getElementById('lbCaption');
+const lbZoom = document.getElementById('lbZoom');
+const lbClose = document.getElementById('lbClose');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+
+function currentPlaylist() {
+  return DATA.playlists.find(p => p.id === state.playlist) || DATA.playlists[0];
+}
+
+/* =========================================================
+   목록 렌더링
+   ========================================================= */
+function renderTabs() {
+  tabsEl.innerHTML = DATA.playlists.map(p => (
+    `<button type="button" class="tab" role="tab" data-pl="${p.id}" aria-selected="${p.id === state.playlist}">` +
+    `${esc(p.label)} <span class="cnt">(${p.videos.length})</span></button>`
+  )).join('');
+}
+
+function chipItems() {
+  return [
+    { key: '전체', label: '전체' },
+    ...DATA.categories.map(c => ({ key: c.name, label: c.name, color: c.color })),
+    { key: '별표', label: '별표' },
+    { key: '안 읽음', label: '안 읽음' }
+  ];
+}
+function renderChips() {
+  chipsEl.innerHTML = chipItems().map(it => (
+    `<button type="button" class="chip" data-chip="${esc(it.key)}" aria-pressed="${state.filter === it.key}">` +
+    (it.color ? `<span class="dot" style="background:${it.color}" aria-hidden="true"></span>` : '') +
+    `${esc(it.label)}</button>`
+  )).join('');
+}
+
+function cardHTML(v) {
+  const starred = isStar(v.id);
+  const read = isRead(v.id);
+  const metaBits = [v.channel, v.length, v.date].filter(Boolean).join(' · ');
+  return (
+    `<article class="card" data-id="${v.id}">` +
+      `<button type="button" class="cover-btn" data-open="${v.id}" aria-label="${esc(v.title)} 상세 보기">` +
+        `<img src="${v.cover}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` +
+        `<span class="cover-badge">${esc(v.length)}</span>` +
+      `</button>` +
+      `<div class="card-body">` +
+        `<div class="kicker"><span class="dot" style="background:${catColor(v.category)}" aria-hidden="true"></span>${esc(v.num)} · ${esc(v.category)}</div>` +
+        `<h2 class="card-title"><button type="button" class="title-btn" data-open="${v.id}">${esc(v.title)}</button></h2>` +
+        `<div class="card-meta">${esc(metaBits)}</div>` +
+        `<p class="card-blurb">${esc(v.blurb)}</p>` +
+        `<div class="card-tags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` +
+        `<div class="card-foot">` +
+          `<span class="cap-count"><svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>캡처 ${v.captures.length}장</span>` +
+          `<div class="toggles">` +
+            `<button type="button" class="toggle star" data-toggle="star" data-id="${v.id}" aria-pressed="${starred}" aria-label="별표">` +
+              `<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span>${starred ? '별표됨' : '별표'}</span></button>` +
+            `<button type="button" class="toggle read" data-toggle="read" data-id="${v.id}" aria-pressed="${read}" aria-label="읽음">` +
+              `<svg class="glyph" aria-hidden="true"><use href="#glyph-${read ? 'check-circle' : 'circle'}"></use></svg><span>읽음</span></button>` +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+    `</article>`
+  );
+}
+
+function renderList() {
+  const pl = currentPlaylist();
+  const rawQ = state.query.trim();
+  const tokens = rawQ ? rawQ.toLowerCase().split(/\s+/) : [];
+
+  let list = pl.videos.filter(v => tokens.every(t => v._hay.includes(t)));
+  if (state.filter === '별표') list = list.filter(v => isStar(v.id));
+  else if (state.filter === '안 읽음') list = list.filter(v => !isRead(v.id));
+  else if (state.filter !== '전체') list = list.filter(v => v.category === state.filter);
+
+  // 결과 건수
+  if (!tokens.length && state.filter === '전체') {
+    const caps = pl.videos.reduce((n, v) => n + v.captures.length, 0);
+    resultLine.textContent = pl.videos.length ? `${pl.videos.length}편 · 캡처 ${caps}장` : '0편';
+  } else {
+    const ctx = [];
+    if (tokens.length) ctx.push(`‘${rawQ}’ 검색`);
+    if (state.filter !== '전체') ctx.push(state.filter);
+    resultLine.textContent = `${ctx.join(' · ')} · ${list.length}편`;
+  }
+
+  cardList.innerHTML = list.map(cardHTML).join('');
+  cardList.hidden = list.length === 0;
+
+  // 빈 상태
+  if (list.length === 0) {
+    emptyState.hidden = false;
+    if (pl.videos.length === 0) {
+      emptyTitle.textContent = pl.emptyTitle || '아직 비어 있어요';
+      emptyText.textContent = pl.emptyText || '';
+      emptyBtn.hidden = true;
+    } else {
+      emptyTitle.textContent = '조건에 맞는 영상이 없어요';
+      emptyText.textContent = '검색어나 필터를 바꿔 다시 찾아보세요.';
+      emptyBtn.hidden = false;
+    }
+  } else {
+    emptyState.hidden = true;
+  }
+}
+
+function clearSearchAndFilter() {
+  state.query = '';
+  state.filter = '전체';
+  searchInput.value = '';
+  clearBtn.hidden = true;
+  renderChips();
+  renderList();
+}
+
+/* =========================================================
+   상세 렌더링
+   ========================================================= */
+function tableHTML(tb) {
+  const min = tb.min || 480;
+  const head = `<tr>${tb.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr>`;
+  const rows = tb.rows.map(r => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('');
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="표 — 좌우로 넘겨서 볼 수 있어요">` +
+    `<table class="tbl" style="min-width:${min}px"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function blockHTML(b) {
+  const parts = b.body.map(it => {
+    if (it.t === 'ul') return `<ul class="bullets">${it.items.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`;
+    if (it.t === 'table') return tableHTML(it);
+    if (it.t === 'note' || it.t === 'p') return `<p class="note-line">${fmt(it.text)}</p>`;
+    return '';
+  }).join('');
+  return `<section class="block"><h3 class="block-h">${fmt(b.h)}</h3>${parts}</section>`;
+}
+
+function detailHTML(v) {
+  const metaLine = [v.channel, v.meta, v.length, v.date].filter(Boolean).join(' · ');
+  const actions = [
+    `<a class="btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">원본 영상 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>`,
+    ...(v.extraLinks || []).map(l => (
+      `<a class="btn-link ghost" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>`
+    ))
+  ].join('');
+  const notice = v.notice ? `<p class="notice">${esc(v.notice)}</p>` : '';
+  const shots = v.captures.map((c, i) => (
+    `<figure class="shot">` +
+      `<button type="button" class="shot-btn" data-cap="${i}" aria-label="${esc(c.ts + ' ' + c.caption)} 크게 보기">` +
+        `<img src="${c.file}" width="1920" height="1080" loading="lazy" decoding="async" alt="${esc(c.ts + ' ' + c.caption)}">` +
+      `</button>` +
+      `<figcaption><span class="shot-ts">${esc(c.ts)}</span> · ${esc(c.caption)}</figcaption>` +
+    `</figure>`
+  )).join('');
+
+  return (
+    `<div class="kicker"><span class="dot" style="background:${catColor(v.category)}" aria-hidden="true"></span>${esc(v.num)} · ${esc(v.category)}</div>` +
+    `<h2 class="detail-title">${esc(v.title)}</h2>` +
+    `<p class="detail-meta">${esc(metaLine)}</p>` +
+    `<div class="detail-actions">${actions}</div>` +
+    `<div class="conclusion"><div class="conclusion-label">한 줄 결론</div><p>${esc(v.summary)}</p></div>` +
+    notice +
+    `<section class="content-card">` +
+      `<h2 class="sec-title">핵심 내용</h2>` +
+      v.blocks.map(blockHTML).join('') +
+    `</section>` +
+    `<section class="gallery-sec">` +
+      `<div class="sec-head"><h2 class="sec-title">핵심 장면</h2><span class="sec-hint">탭해서 크게 보기 · ${v.captures.length}장 (원본 1920×1080)</span></div>` +
+      `<div class="gallery">${shots}</div>` +
+    `</section>` +
+    `<p class="detail-tags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>`
+  );
+}
+
+let savedScroll = 0;
+
+function renderDetail(id) {
+  const v = findVideo(id);
+  if (!v) return;
+  detailContent.innerHTML = detailHTML(v);
+}
+
+// 화면에 보이는 상태에서 가로로 넘치는 표에만 안내 한 줄을 붙인다
+function addTableHints() {
+  detailContent.querySelectorAll('.table-hint').forEach(el => el.remove());
+  detailContent.querySelectorAll('.table-wrap').forEach(w => {
+    if (w.scrollWidth > w.clientWidth + 4) {
+      const hint = document.createElement('p');
+      hint.className = 'table-hint';
+      hint.textContent = '표를 좌우로 넘겨서 전체 보세요 →';
+      w.insertAdjacentElement('afterend', hint);
+    }
+  });
+}
+
+function openDetail(id) {
+  const v = findVideo(id);
+  if (!v) return;
+  savedScroll = window.scrollY || 0;
+  state.detailId = id;
+  listView.hidden = true;
+  detailView.hidden = false;
+  renderDetail(id);
+  addTableHints();
+  window.scrollTo(0, 0);
+  if (!(history.state && history.state.v === 'detail' && history.state.id === id)) {
+    history.pushState({ v: 'detail', id }, '');
+  }
+}
+
+function showList() {
+  state.detailId = null;
+  detailView.hidden = true;
+  listView.hidden = false;
+  window.scrollTo(0, savedScroll || 0);
+}
+
+function backToList() {
+  if (history.state && history.state.v === 'detail') history.back();
+  else showList();
+}
+
+/* =========================================================
+   라이트박스 — 1080p 원본 · 1x/2x/3x · 핀치 · 드래그 · 스와이프
+   ========================================================= */
+let scale = 1, tx = 0, ty = 0;
+const pointers = new Map();
+let panStart = null;
+let pinchStart = null;
+let lastTap = { t: 0, x: 0, y: 0 };
+
+function applyTransform() {
+  lbImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  lbZoom.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', Number(b.dataset.scale) === scale ? 'true' : 'false');
+  });
+}
+
+function clampPan() {
+  const rect = lbStage.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const nw = lbImg.naturalWidth || 1920;
+  const nh = lbImg.naturalHeight || 1080;
+  const fit = Math.min(rect.width / nw, rect.height / nh);
+  const cw = nw * fit * scale;
+  const ch = nh * fit * scale;
+  const mx = Math.max(0, (cw - rect.width) / 2);
+  const my = Math.max(0, (ch - rect.height) / 2);
+  tx = Math.min(mx, Math.max(-mx, tx));
+  ty = Math.min(my, Math.max(-my, ty));
+}
+
+function setScale(next) {
+  scale = Math.min(3, Math.max(1, next));
+  if (scale === 1) { tx = 0; ty = 0; }
+  else clampPan();
+  applyTransform();
+}
+
+// 지금 보이는 그림(레터박스 바깥 검은 배경 포함) 안인지 — 배경 탭으로 닫기 판정용
+function isInsidePicture(clientX, clientY) {
+  const rect = lbStage.getBoundingClientRect();
+  const nw = lbImg.naturalWidth || 1920;
+  const nh = lbImg.naturalHeight || 1080;
+  const fit = Math.min(rect.width / nw, rect.height / nh);
+  const w = nw * fit * scale;
+  const h = nh * fit * scale;
+  const cx = rect.left + rect.width / 2 + tx;
+  const cy = rect.top + rect.height / 2 + ty;
+  return Math.abs(clientX - cx) <= w / 2 && Math.abs(clientY - cy) <= h / 2;
+}
+
+function resetView() {
+  scale = 1; tx = 0; ty = 0;
+  applyTransform();
+}
+
+function showCapture(i) {
+  const v = findVideo(state.detailId);
+  if (!v || !v.captures.length) return;
+  const caps = v.captures;
+  state.lbIdx = ((i % caps.length) + caps.length) % caps.length;
+  const c = caps[state.lbIdx];
+  resetView();
+  lbImg.src = c.file;
+  lbImg.alt = `${c.ts} ${c.caption}`;
+  lbCaption.innerHTML = `<span class="lb-pos">${state.lbIdx + 1} / ${caps.length}</span> · <span class="lb-ts">${esc(c.ts)}</span> · ${esc(c.caption)}`;
+  // 이웃 캡처 미리 불러오기
+  [state.lbIdx + 1, state.lbIdx - 1].forEach(k => {
+    const n = caps[((k % caps.length) + caps.length) % caps.length];
+    const pre = new Image();
+    pre.src = n.file;
+  });
+}
+
+function openLightbox(idx) {
+  const v = findVideo(state.detailId);
+  if (!v || !v.captures.length) return;
+  if (!(history.state && history.state.v === 'lightbox')) {
+    history.pushState({ v: 'lightbox' }, '');
+  }
+  showCapture(idx);
+  lb.hidden = false;
+  document.body.classList.add('lb-open');
+}
+
+function hideLightbox() {
+  lb.hidden = true;
+  document.body.classList.remove('lb-open');
+  pointers.clear();
+  panStart = null;
+  pinchStart = null;
+  resetView();
+}
+
+function closeLightbox() {
+  if (history.state && history.state.v === 'lightbox') history.back();
+  else hideLightbox();
+}
+
+lbImg.addEventListener('load', () => { clampPan(); applyTransform(); });
+
+lbZoom.addEventListener('click', e => {
+  const b = e.target.closest('button[data-scale]');
+  if (!b) return;
+  tx = 0; ty = 0;
+  setScale(Number(b.dataset.scale));
+});
+
+lbClose.addEventListener('click', closeLightbox);
+lbPrev.addEventListener('click', () => showCapture(state.lbIdx - 1));
+lbNext.addEventListener('click', () => showCapture(state.lbIdx + 1));
+
+lbStage.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (e.target.closest('button')) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  try { lbStage.setPointerCapture(e.pointerId); } catch (err) {}
+  if (pointers.size === 1) {
+    panStart = { x: e.clientX, y: e.clientY, tx, ty, time: Date.now(), moved: false, target: e.target };
+  } else if (pointers.size === 2) {
+    const pts = [...pointers.values()];
+    pinchStart = {
+      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+      scale: scale
+    };
+    panStart = null;
+  }
+});
+
+lbStage.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2 && pinchStart) {
+    const pts = [...pointers.values()];
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (pinchStart.dist > 0) {
+      const ns = Math.min(3, Math.max(1, pinchStart.scale * dist / pinchStart.dist));
+      scale = ns;
+      if (scale === 1) { tx = 0; ty = 0; }
+      else clampPan();
+      applyTransform();
+    }
+  } else if (pointers.size === 1 && panStart) {
+    const dx = e.clientX - panStart.x;
+    const dy = e.clientY - panStart.y;
+    if (Math.hypot(dx, dy) > 8) panStart.moved = true;
+    if (scale > 1) {
+      tx = panStart.tx + dx;
+      ty = panStart.ty + dy;
+      clampPan();
+      applyTransform();
+    }
+  }
+});
+
+function endPointer(e) {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0) {
+    if (panStart) {
+      const dx = e.clientX - panStart.x;
+      const dy = e.clientY - panStart.y;
+      const dt = Date.now() - panStart.time;
+      const dist = Math.hypot(dx, dy);
+      if (!panStart.moved && dt < 350) {
+        const now = Date.now();
+        if (now - lastTap.t < 340 && Math.abs(e.clientX - lastTap.x) < 32 && Math.abs(e.clientY - lastTap.y) < 32) {
+          // 더블탭: 1x ↔ 2x
+          lastTap.t = 0;
+          tx = 0; ty = 0;
+          setScale(scale === 1 ? 2 : 1);
+        } else {
+          lastTap = { t: now, x: e.clientX, y: e.clientY };
+          if (panStart.target === lbStage || !isInsidePicture(e.clientX, e.clientY)) closeLightbox();  // 배경 탭 → 닫기
+        }
+      } else if (scale === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 900) {
+        // 좌우 스와이프 → 이전/다음 캡처
+        if (dx < 0) showCapture(state.lbIdx + 1);
+        else showCapture(state.lbIdx - 1);
+      }
+    }
+    panStart = null;
+    pinchStart = null;
+  } else if (pointers.size === 1) {
+    // 두 손가락 중 하나를 뗀 경우: 남은 손가락으로 팬 이어가기
+    pinchStart = null;
+    const p = [...pointers.values()][0];
+    panStart = { x: p.x, y: p.y, tx, ty, time: Date.now(), moved: true, target: lbStage };
+  }
+}
+lbStage.addEventListener('pointerup', endPointer);
+lbStage.addEventListener('pointercancel', endPointer);
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+tabsEl.addEventListener('click', e => {
+  const t = e.target.closest('.tab');
+  if (!t) return;
+  state.playlist = t.dataset.pl;
+  renderTabs();
+  renderList();
+});
+
+chipsEl.addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (!c) return;
+  state.filter = c.dataset.chip;
+  renderChips();
+  renderList();
+});
+
+searchInput.addEventListener('input', () => {
+  state.query = searchInput.value;
+  clearBtn.hidden = state.query.length === 0;
+  renderList();
+});
+
+clearBtn.addEventListener('click', () => {
+  state.query = '';
+  searchInput.value = '';
+  clearBtn.hidden = true;
+  renderList();
+  searchInput.focus();
+});
+
+emptyBtn.addEventListener('click', clearSearchAndFilter);
+
+cardList.addEventListener('click', e => {
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) {
+    const id = tg.dataset.id;
+    const kind = tg.dataset.toggle;
+    const key = kind === 'star' ? starKey(id) : readKey(id);
+    const next = store.get(key) !== '1';
+    store.set(key, next ? '1' : '0');   // 사용자 탭에서만 저장
+    if (kind === 'star') {
+      tg.setAttribute('aria-pressed', String(next));
+      tg.querySelector('span').textContent = next ? '별표됨' : '별표';
+    } else {
+      tg.setAttribute('aria-pressed', String(next));
+      tg.querySelector('use').setAttribute('href', '#glyph-' + (next ? 'check-circle' : 'circle'));
+    }
+    // 목록 구성이 바뀌는 필터에서는 다시 그린다
+    if (state.filter === '별표' || state.filter === '안 읽음') renderList();
+    return;
+  }
+  const opener = e.target.closest('[data-open]');
+  if (opener) { openDetail(opener.dataset.open); return; }
+  const card = e.target.closest('.card');
+  if (card) openDetail(card.dataset.id);
+});
+
+backBtn.addEventListener('click', backToList);
+
+detailContent.addEventListener('click', e => {
+  const b = e.target.closest('[data-cap]');
+  if (b) openLightbox(Number(b.dataset.cap));
+});
+
+window.addEventListener('popstate', e => {
+  const st = e.state || { v: 'list' };
+  if (!lb.hidden) hideLightbox();
+  if (st.v === 'detail' && st.id) {
+    if (state.detailId !== st.id) {
+      state.detailId = st.id;
+      listView.hidden = true;
+      detailView.hidden = false;
+      renderDetail(st.id);
+      addTableHints();
+      window.scrollTo(0, 0);
+    }
+  } else {
+    showList();
+  }
+});
+
+window.addEventListener('keydown', e => {
+  if (!lb.hidden) {
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); showCapture(state.lbIdx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); showCapture(state.lbIdx - 1); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); tx = 0; ty = 0; setScale(scale + 1); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); tx = 0; ty = 0; setScale(scale - 1); }
+    else if (e.key === '1') { tx = 0; ty = 0; setScale(1); }
+    else if (e.key === '2') { tx = 0; ty = 0; setScale(2); }
+    else if (e.key === '3') { tx = 0; ty = 0; setScale(3); }
+    return;
+  }
+  if (e.key === 'Escape' && !detailView.hidden) backToList();
+});
+
+window.addEventListener('resize', () => {
+  if (!lb.hidden) { clampPan(); applyTransform(); }
+  if (!detailView.hidden) addTableHints();
+});
+
+/* =========================================================
+   시작
+   ========================================================= */
+history.replaceState({ v: 'list' }, '');
+renderTabs();
+renderChips();
+renderList();
+</script>
+</body>
+</html>
