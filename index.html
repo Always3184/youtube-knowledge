@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>유튜브 지식 노트</title>
+<meta name="description" content="유튜브 투자·재테크 영상 요약과 1080p 핵심 캡처 뷰어">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="지식 노트">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <style>
 :root {
   --ground: #F6F7F9;
@@ -18,7 +28,14 @@
   --red: #C0392B;
   --amber: #9A5B06;
   --green: #1E7A46;
+  --line: #E7E9EE;
+  --mark: #FFE58A;
   --cat-1: #1E7A46;
+  --cat-2: #1F5FA8;
+  --cat-3: #9A5B06;
+  --cat-4: #7A3E9D;
+  --cat-5: #B03A48;
+  --cat-6: #2A7F86;
   --pad: 16px;
 }
 @media (prefers-color-scheme: dark) {
@@ -34,7 +51,14 @@
     --red: #FF8A80;
     --amber: #F2C14E;
     --green: #63D08F;
+    --line: rgb(255 255 255 / .12);
+    --mark: #E8C547;
     --cat-1: #63D08F;
+    --cat-2: #7AB8F5;
+    --cat-3: #F2C14E;
+    --cat-4: #C79BF0;
+    --cat-5: #F2909C;
+    --cat-6: #6FD3DA;
   }
 }
 @media (min-width: 640px) {
@@ -80,6 +104,23 @@ body.lb-open { overflow: hidden; }
   flex: 0 0 auto;
   display: inline-block;
   vertical-align: middle;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+mark {
+  background: var(--mark);
+  color: #111214;
+  border-radius: 3px;
+  padding: 0 2px;
 }
 
 .app {
@@ -182,12 +223,49 @@ body.lb-open { overflow: hidden; }
 }
 .clear-btn:active { transform: scale(.94); }
 
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
 .result-line {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 13px;
   line-height: 1.4;
   color: var(--quiet);
   min-height: 18px;
   padding: 0 2px;
+}
+.sort-field {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+.sort-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 28px 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sort-field .glyph {
+  position: absolute;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+  pointer-events: none;
 }
 
 .card-grid {
@@ -242,15 +320,39 @@ body.lb-open { overflow: hidden; }
   padding: 14px 16px 12px;
   min-width: 0;
 }
+.kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
 .kicker {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--quiet);
   line-height: 1.3;
 }
+.date-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.date-badge .glyph { width: 14px; height: 14px; }
 .card-title { font-size: 17px; line-height: 1.38; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
 .title-btn { display: block; width: 100%; text-align: left; font: inherit; letter-spacing: inherit; min-height: 44px; }
 .card-meta { font-size: 13px; color: var(--quiet); line-height: 1.4; }
@@ -289,7 +391,7 @@ body.lb-open { overflow: hidden; }
 .toggle .glyph { width: 18px; height: 18px; }
 .toggle:active { transform: scale(.96); }
 .toggle.star[aria-pressed="true"] { color: var(--amber); }
-.toggle.star[aria-pressed="true"] .glyph { fill: currentColor; }
+.toggle.star[aria-pressed="true"] .glyph { --star-fill: currentColor; }
 .toggle.read[aria-pressed="true"] { color: var(--green); }
 
 .empty {
@@ -364,7 +466,8 @@ body.lb-open { overflow: hidden; }
   margin: 0 auto;
   padding: 6px 0 calc(30px + env(safe-area-inset-bottom));
 }
-.detail > .kicker { margin-top: 6px; font-size: 13px; }
+.detail > .kicker-row { margin-top: 6px; }
+.detail > .kicker-row .kicker { font-size: 13px; }
 .detail-title {
   margin-top: 6px;
   font-size: 24px;
@@ -374,7 +477,7 @@ body.lb-open { overflow: hidden; }
   text-wrap: balance;
 }
 .detail-meta { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
-.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -393,14 +496,53 @@ body.lb-open { overflow: hidden; }
 .btn-link.ghost { background: var(--card); color: var(--text); }
 .btn-link .glyph { width: 18px; height: 18px; }
 
-.conclusion {
+.summary-box {
   margin-top: 16px;
-  padding: 16px 18px 18px;
+  padding: 16px 18px 16px;
   border-radius: 20px;
   background: var(--card);
 }
-.conclusion-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); margin-bottom: 6px; }
-.conclusion p { font-size: 16px; line-height: 1.62; font-weight: 600; letter-spacing: -.005em; color: var(--text); }
+.summary-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--quiet);
+}
+.summary-lead { font-size: 16px; line-height: 1.62; font-weight: 600; letter-spacing: -.005em; color: var(--text); }
+.summary-sub-label {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--quiet);
+}
+.key-points { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+.key-points li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.58; }
+.key-points li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--key);
+}
+.summary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  margin-top: 13px;
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.4;
+}
 
 .notice {
   margin-top: 12px;
@@ -418,8 +560,10 @@ body.lb-open { overflow: hidden; }
 }
 .sec-title { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
 .content-card > .sec-title { padding: 16px 0 2px; }
-.block { margin-top: 20px; }
+.block { margin-top: 18px; }
+.block + .block { padding-top: 18px; border-top: 1px solid var(--line); }
 .block-h { font-size: 16px; line-height: 1.45; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; text-wrap: balance; }
+.inline-caps { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
 .bullets { display: flex; flex-direction: column; gap: 7px; }
 .bullets li {
   position: relative;
@@ -473,14 +617,7 @@ body.lb-open { overflow: hidden; }
 .tbl td { padding: 11px 10px; vertical-align: top; color: var(--text); }
 .tbl td:last-child { padding-right: 12px; }
 
-.gallery-sec { margin-top: 24px; }
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-.sec-hint { font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
-.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-@media (min-width: 760px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.shot { min-width: 0; }
+.shot { min-width: 0; margin: 0; }
 .shot-btn {
   display: block;
   width: 100%;
@@ -492,8 +629,62 @@ body.lb-open { overflow: hidden; }
 }
 .shot-btn:active { transform: scale(.985); }
 .shot-btn img { width: 100%; height: 100%; object-fit: cover; }
-.shot figcaption { margin-top: 8px; padding: 0 2px; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+.shot figcaption { margin-top: 7px; padding: 0 2px; font-size: 13px; line-height: 1.5; color: var(--quiet); }
 .shot-ts { color: var(--text); font-weight: 700; }
+
+.cap-overview { margin-top: 20px; }
+.cap-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  transition: transform .12s ease-out;
+}
+.cap-toggle:active { transform: scale(.99); }
+.cap-toggle .cnt { font-weight: 500; color: var(--quiet); font-size: 13px; }
+.cap-toggle .chev { color: var(--quiet); transition: transform .18s ease-out; }
+.cap-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.cap-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (min-width: 560px) {
+  .cap-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.cap-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--fill);
+  transition: transform .12s ease-out;
+}
+.cap-thumb:active { transform: scale(.96); }
+.cap-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cap-thumb-ts {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / .72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.detail-bottom { display: flex; justify-content: center; margin-top: 16px; }
 
 .detail-foot {
   display: flex;
@@ -515,15 +706,6 @@ body.lb-open { overflow: hidden; }
   text-underline-offset: 3px;
 }
 .detail-foot .sep { color: var(--faint); }
-.detail-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 10px;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--quiet);
-}
 
 /* ---------- 라이트박스 ---------- */
 .lightbox {
@@ -622,6 +804,25 @@ body.lb-open { overflow: hidden; }
 </head>
 <body>
 
+<!-- 아이콘 심볼 (글리프) — <use href="#glyph-…">로 참조 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M5 17l4.5-4.5 3 3L16 12l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="var(--star-fill, none)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="currentColor"/><path d="M8.3 12.3l2.5 2.5 4.9-5.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8.5 3.5V7M15.5 3.5V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
 <div class="app" id="app">
   <!-- 목록 -->
   <section id="listView">
@@ -634,7 +835,18 @@ body.lb-open { overflow: hidden; }
         <button type="button" id="clearSearch" class="clear-btn" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
       </div>
       <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
-      <p class="result-line" id="resultLine" aria-live="polite"></p>
+      <div class="result-row">
+        <p class="result-line" id="resultLine" aria-live="polite"></p>
+        <label class="sort-field">
+          <span class="sr-only">정렬</span>
+          <select id="sortSelect" aria-label="영상 정렬">
+            <option value="num">정리 번호순</option>
+            <option value="date">발행일 최신순</option>
+            <option value="length">짧은 영상순</option>
+          </select>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </label>
+      </div>
     </header>
 
     <main id="cardList" class="card-grid" aria-label="영상 목록"></main>
@@ -684,12 +896,50 @@ body.lb-open { overflow: hidden; }
 
 <script>
 /* =========================================================
-   유튜브 지식 노트 — 데이터
-   새 영상은 DATA.playlists[...].videos 에 붙이고,
-   캡처는 captures/ 폴더에 1920×1080 PNG 그대로 넣는다.
+   유튜브 지식 노트 — 데이터 스키마 v1.0
+   ---------------------------------------------------------
+   ▸ 새 영상 1편 추가: DATA.playlists[...].videos 배열에 항목 객체
+     하나만 붙이면 끝입니다. (화면·스크립트 코드는 수정 불필요)
+   ▸ 캡처 파일: captures/ 폴더에 1920×1080 PNG 원본 그대로 저장.
+   ▸ 탭·카테고리 칩·정렬·개수 표시·라이트박스 순서는 모두 이 데이터에서 자동 계산.
+
+   [video 항목]
+   {
+     id:        '01_isa',          // 고유 ID (영문·숫자·_)
+     num:       '01',              // 정리 번호 (2자리, 정리 번호순 정렬 기준)
+     category:  '투자·재테크',      // 카테고리 — 처음 보는 값이면 칩 자동 생성
+     title:     '영상 제목',
+     channel:   '채널명',
+     meta:      '구독자 … · 조회 …', // 선택
+     length:    '30:19',           // 영상 길이 (MM:SS / HH:MM:SS)
+     date:      '2025.08.24',      // 발행일 → '2025.08 기준' 배지 자동 표시
+     url:       'https://www.youtube.com/watch?v=…',
+     extraLinks:[{ label, url }],  // 선택 — 상세 상단 추가 버튼
+     blurb:     '목록 카드 한 줄 소개',
+     summary:   '상세 상단 핵심 요약 — 한 줄 결론',
+     keyPoints: ['핵심 포인트 1', '핵심 포인트 2', '핵심 포인트 3'], // 선택(권장 3줄)
+     notice:    '…',               // 선택 — 핵심 요약 아래 안내 문구
+     tags:      ['#투자', …],
+     cover:     'captures/01_isa_0217.png',
+     blocks: [                     // 본문 섹션 (배열 순서 = 화면 순서)
+       { h: '① 소제목', body: [
+           { t: 'ul', items: ['**굵게**', …] },
+           { t: 'table', min: 560, head: [...], rows: [[...], …] },
+           { t: 'note', text: '…' }
+       ] }
+     ],
+     captures: [                   // 배열 순서 = 라이트박스 순서 = 모아보기 순서
+       { file: 'captures/01_isa_0217.png', ts: '2:17', caption: '설명',
+         block: 0 }                // 선택: blocks[0] 바로 아래에 인라인 배치
+     ]                             //   (block 대신 blocks[i].caps:[캡처 인덱스…]도 가능)
+   }
+
+   [playlist 항목] { id, label, videos:[…], emptyTitle?, emptyText? }
    ========================================================= */
 const DATA = {
-  updated: '2026.12.22',
+  updated: '2026.12.23',
+  // 카테고리 색상 지정(선택). 여기에 없는 새 카테고리도 영상 데이터만으로
+  // 칩이 자동 생성되고 기본 팔레트(--cat-1 … --cat-6)가 순서대로 배정된다.
   categories: [
     { name: '투자·재테크', color: 'var(--cat-1)' }
   ],
@@ -707,6 +957,11 @@ const DATA = {
           url: 'https://www.youtube.com/watch?v=-4tqIxeViZ4',
           blurb: 'ISA 만기 자금 “세액공제 300만 원 + 안세공 2,700만 원” 분할은 통하지 않는다 — 수정안 2가지와 절충 결론',
           summary: 'ISA 만기 자금을 “세액공제 300만 원 + 안세공 2,700만 원”으로 나눠 연금저축에 넣는 기존 안내는 통하지 않는다. 수정안 두 가지(크기 극대화 / 완전 구분)와 최종 결론(절충안)을 정리한다.',
+          keyPoints: [
+            'ISA→연금 전환 추가 세액공제는 10%를 온전히 받는 구조가 아니다 — 300만 원을 넣어도 세액공제는 30만 원만 잡히고 나머지 270만 원은 안세공으로 처리된다.',
+            '수정안 1(크기 극대화: 만기 자금 전액을 안세공 연금저축으로 이체) vs 수정안 2(완전 구분: 세공·안세공 계좌 분리 + 이듬해 7월 확인서 제출).',
+            '최종 절충안: 세액공제 연금저축 3,000만 원 + 안세공 5,000만 원, 남은 2,700만 원은 이월 세액공제(최대 4년·연 600만 원)로 소진.'
+          ],
           tags: ['#투자', '#절세', '#연금저축', '#IRP', '#ISA', '#재테크'],
           cover: 'captures/01_isa_0217.png',
           blocks: [
@@ -768,12 +1023,12 @@ const DATA = {
             ]}
           ],
           captures: [
-            { file: 'captures/01_isa_0217.png', ts: '2:17', caption: '‘4개의 통장’과 월 최대 납입액 판서' },
-            { file: 'captures/01_isa_0547.png', ts: '5:47', caption: '‘ISA 만기이전’ 수정 전 안내 도식' },
-            { file: 'captures/01_isa_1307.png', ts: '13:07', caption: '수정 후 ‘완전 구분’(수정안 2) 판서' },
-            { file: 'captures/01_isa_1850.png', ts: '18:50', caption: '‘수정버전 결론 — 크기 극대화’ 전략 판서' },
-            { file: 'captures/01_isa_2146.png', ts: '21:46', caption: '최종 결론(절충안) 판서' },
-            { file: 'captures/01_isa_2154.png', ts: '21:54', caption: '‘4개의 통장’ 최종 정리 화면' }
+            { file: 'captures/01_isa_0217.png', ts: '2:17', caption: '‘4개의 통장’과 월 최대 납입액 판서', block: 0 },
+            { file: 'captures/01_isa_0547.png', ts: '5:47', caption: '‘ISA 만기이전’ 수정 전 안내 도식', block: 1 },
+            { file: 'captures/01_isa_1307.png', ts: '13:07', caption: '수정 후 ‘완전 구분’(수정안 2) 판서', block: 3 },
+            { file: 'captures/01_isa_1850.png', ts: '18:50', caption: '‘수정버전 결론 — 크기 극대화’ 전략 판서', block: 2 },
+            { file: 'captures/01_isa_2146.png', ts: '21:46', caption: '최종 결론(절충안) 판서', block: 4 },
+            { file: 'captures/01_isa_2154.png', ts: '21:54', caption: '‘4개의 통장’ 최종 정리 화면', block: 4 }
           ]
         },
         /* ---------------- 02 ---------------- */
@@ -785,6 +1040,11 @@ const DATA = {
           extraLinks: [{ label: '김잔잔 2탄 영상 보기', url: 'https://youtu.be/6GDsv_3wRqg' }],
           blurb: '부동산은 콘크리트 덩어리, 주식은 자본주의의 꽃 — “해야 한다(X)가 아니라 해야만 한다(O)”',
           summary: '부동산은 콘크리트 덩어리이고 상승 이득은 기존 소유자에게만 간다. 주식은 아이디어와 자본을 이어 생산·혁신을 만드는 자본주의의 꽃이다. “주식 투자는 해야 한다(X)가 아니라 해야만 한다(O).”',
+          keyPoints: [
+            '부동산은 본래 ‘집’인데 투기 수단으로 변질 — 상승 이득은 건축업자와 기존 소유자에게만 돌아간다.',
+            '주식은 대중의 자금으로 기업의 아이디어를 실현해 투자자·회사·사회가 함께 윈윈하는 구조다.',
+            '“주식 투자는 해야 한다(X)가 아니라, 나를 위해서 해야만 한다(O). 그래야 모두가 행복하다.”'
+          ],
           tags: ['#주식', '#부동산', '#자본주의', '#경제교양', '#재테크'],
           cover: 'captures/02_janjan_0151.png',
           blocks: [
@@ -831,9 +1091,9 @@ const DATA = {
             ]}
           ],
           captures: [
-            { file: 'captures/02_janjan_0151.png', ts: '1:51', caption: '가계자산 중 부동산 비중 차트' },
-            { file: 'captures/02_janjan_0616.png', ts: '6:16', caption: '‘우리 삶의 많은 발명품들’ 화면' },
-            { file: 'captures/02_janjan_0943.png', ts: '9:43', caption: '‘한 줄 요약’ 화면' }
+            { file: 'captures/02_janjan_0151.png', ts: '1:51', caption: '가계자산 중 부동산 비중 차트', block: 0 },
+            { file: 'captures/02_janjan_0616.png', ts: '6:16', caption: '‘우리 삶의 많은 발명품들’ 화면', block: 1 },
+            { file: 'captures/02_janjan_0943.png', ts: '9:43', caption: '‘한 줄 요약’ 화면', block: 3 }
           ]
         },
         /* ---------------- 03 ---------------- */
@@ -844,6 +1104,11 @@ const DATA = {
           url: 'https://www.youtube.com/watch?v=He4T_KDlRcY',
           blurb: '버핏의 현금 3,470억 달러(역대 최대)는 원칙의 결과 — 원칙 5가지, 버핏지수 210%·S&P500 PER 29.49배',
           summary: '워런 버핏의 현금 3,470억 달러(역대 최대)는 ‘위기 예측’이 아니라 평생의 투자 원칙이 만든 결과다. 투자 원칙 5가지, 버핏지수 210%·S&P500 PER 29.49배, 자산배분 대안 ETF를 정리한다.',
+          keyPoints: [
+            '현금 3,470억 달러(약 482조 원)·현금 비중 30%는 34년 만에 최고 — 단기 국채 운용으로 연 174억 달러 이자 수익.',
+            '투자 원칙 5가지: 장기 보유 · 이해하는 기업에만 투자 · 빚 없는 투자 · 스스로 생각 · 기회 없을 때 현금 대기.',
+            '버핏지수 210%(사상 최대)·S&P500 PER 29.49배 — 위기는 반드시 오지만 언제인지는 모른다, 현금과 인내가 무기.'
+          ],
           tags: ['#미국주식', '#버핏', '#버핏지수', '#S&P500', '#ETF', '#자산배분'],
           cover: 'captures/03_supe_0426.png',
           blocks: [
@@ -898,12 +1163,12 @@ const DATA = {
             ]}
           ],
           captures: [
-            { file: 'captures/03_supe_0426.png', ts: '4:26', caption: '‘1. 장기 보유하라’ — 코카콜라 36년, 아메리칸 익스프레스 60년' },
-            { file: 'captures/03_supe_0607.png', ts: '6:07', caption: '‘워런버핏의 자산증가 타임라인’' },
-            { file: 'captures/03_supe_0848.png', ts: '8:48', caption: '버크셔 vs S&P500 누적 수익률' },
-            { file: 'captures/03_supe_0948.png', ts: '9:48', caption: 'GAA vs S&P500 2025년 차트 비교' },
-            { file: 'captures/03_supe_1036.png', ts: '10:36', caption: '‘Buffett Indicator’ 차트' },
-            { file: 'captures/03_supe_1053.png', ts: '10:53', caption: '‘S&P500 PE Ratio’ 차트' }
+            { file: 'captures/03_supe_0426.png', ts: '4:26', caption: '‘1. 장기 보유하라’ — 코카콜라 36년, 아메리칸 익스프레스 60년', block: 1 },
+            { file: 'captures/03_supe_0607.png', ts: '6:07', caption: '‘워런버핏의 자산증가 타임라인’', block: 1 },
+            { file: 'captures/03_supe_0848.png', ts: '8:48', caption: '버크셔 vs S&P500 누적 수익률', block: 1 },
+            { file: 'captures/03_supe_0948.png', ts: '9:48', caption: 'GAA vs S&P500 2025년 차트 비교', block: 2 },
+            { file: 'captures/03_supe_1036.png', ts: '10:36', caption: '‘Buffett Indicator’ 차트', block: 3 },
+            { file: 'captures/03_supe_1053.png', ts: '10:53', caption: '‘S&P500 PE Ratio’ 차트', block: 3 }
           ]
         },
         /* ---------------- 04 ---------------- */
@@ -914,6 +1179,11 @@ const DATA = {
           url: 'https://www.youtube.com/watch?v=bxahtlowvqA',
           blurb: '2025년 4월 관세 충격 폭락 = 유동성(M2) 대비 버블 해소 + 경기사이클상 매수 기회',
           summary: '2025년 4월 관세 충격 폭락을 “유동성(M2) 대비 주식 고평가 버블 해소 + 경기사이클상 매수 기회”로 해석하고, 본인 매수 내역(빅테크·엔비디아·테슬라·S&P500·TLT 등)을 공개한 시황·포트폴리오 영상이다.',
+          keyPoints: [
+            '유동성(M2) 대비 고평가 버블이 이번 폭락으로 해소 — 유동성과 주식이 다시 같이 가는 구간.',
+            '관세전쟁 사이클: 버블 제거 → 수요 감소 → 물가 하락 → 연준 금리 인하 → 주식 급등의 매수 기회.',
+            'S&P500·빅테크·엔비디아·테슬라 저점에서 강하게 매수, TLT ETF 분할매수 — 2025년 4월 기준 시황·포지션.'
+          ],
           notice: '※ 영상 후반부는 ‘미과장 투자상사’ 유료 멤버십·공채 모집 홍보 구간입니다. 아래 정리는 시황·매수 내역·철학 부분만 정리했습니다.',
           tags: ['#미국주식', '#유동성', '#경기사이클', '#관세', '#빅테크', '#포트폴리오'],
           cover: 'captures/04_migwa_0028.png',
@@ -957,12 +1227,12 @@ const DATA = {
             ]}
           ],
           captures: [
-            { file: 'captures/04_migwa_0028.png', ts: '0:28', caption: '‘2022년–2023년 유동성▼ → 주식▼’ — M2·S&P500 차트' },
-            { file: 'captures/04_migwa_0113.png', ts: '1:13', caption: '‘러우전쟁’ 사이클 차트' },
-            { file: 'captures/04_migwa_0128.png', ts: '1:28', caption: '2022년 러우전쟁 vs 2025년 관세전쟁' },
-            { file: 'captures/04_migwa_0143.png', ts: '1:43', caption: '‘기회’ — S&P500·빅테크 차트' },
-            { file: 'captures/04_migwa_0153.png', ts: '1:53', caption: '‘저점에서 더 강하게 진입 — 엔비디아 / 테슬라’' },
-            { file: 'captures/04_migwa_0243.png', ts: '2:43', caption: '‘TLT ETF 분할매수 실시’' }
+            { file: 'captures/04_migwa_0028.png', ts: '0:28', caption: '‘2022년–2023년 유동성▼ → 주식▼’ — M2·S&P500 차트', block: 0 },
+            { file: 'captures/04_migwa_0113.png', ts: '1:13', caption: '‘러우전쟁’ 사이클 차트', block: 1 },
+            { file: 'captures/04_migwa_0128.png', ts: '1:28', caption: '2022년 러우전쟁 vs 2025년 관세전쟁', block: 1 },
+            { file: 'captures/04_migwa_0143.png', ts: '1:43', caption: '‘기회’ — S&P500·빅테크 차트', block: 2 },
+            { file: 'captures/04_migwa_0153.png', ts: '1:53', caption: '‘저점에서 더 강하게 진입 — 엔비디아 / 테슬라’', block: 2 },
+            { file: 'captures/04_migwa_0243.png', ts: '2:43', caption: '‘TLT ETF 분할매수 실시’', block: 3 }
           ]
         },
         /* ---------------- 05 ---------------- */
@@ -973,6 +1243,11 @@ const DATA = {
           url: 'https://www.youtube.com/watch?v=6vThsHl0AEE',
           blurb: '서울 아파트 3.3억 원으로 SCHD 90% + QLD 10% 분할 매수 시작 — 밸류에이션·변동성 리스크, 제주 이주',
           summary: '서울 아파트를 판 3.3억 원으로 SCHD 90%(3억, 15주·3개월)와 QLD 10%(3천만 원, 30주·6개월) 분할 매수를 시작하며, 밸류에이션·변동성 리스크와 제주 이주·배당 파이어 시작을 기록한 영상이다.',
+          keyPoints: [
+            '서울 아파트 3.3억 원으로 SCHD 90%(3억 원, 매주 2,000만 원·15주) + QLD 10%(3천만 원, 매주 100만 원·30주) 분할 매수 시작.',
+            'QLD는 반토막도 각오 — 비중을 10%로 제한해 전체 포트폴리오 손실은 -5% 수준으로 관리.',
+            'S&P500 선행 PER 19배·SCHD 최근 -16% 후 회복 — 추가 매수에 좋은 시점, 최소 3년·5년·10년 보유 권고.'
+          ],
           tags: ['#미국주식', '#SCHD', '#QLD', '#배당투자', '#파이어족', '#은퇴', '#제주이주'],
           cover: 'captures/05_jamtoori_0113.png',
           blocks: [
@@ -1025,12 +1300,12 @@ const DATA = {
             ]}
           ],
           captures: [
-            { file: 'captures/05_jamtoori_0113.png', ts: '1:13', caption: '‘분할매수 1회차 시작 — SCHD+QLD 3억 추가매수’ 게시글' },
-            { file: 'captures/05_jamtoori_0153.png', ts: '1:53', caption: '‘추가 매수 계획: 총 3.3억’ 타임라인' },
-            { file: 'captures/05_jamtoori_0445.png', ts: '4:45', caption: '‘SCHD, QLD’ 장기 차트 — 큰 돈 투자하기에 괜찮은 시점인가?' },
-            { file: 'captures/05_jamtoori_0500.png', ts: '5:00', caption: '‘Exhibit 30: US equity index P/E valuations vs. history’' },
-            { file: 'captures/05_jamtoori_0630.png', ts: '6:30', caption: 'SCHD 차트 — 최근 최대 -16% 후 -13%' },
-            { file: 'captures/05_jamtoori_1102.png', ts: '11:02', caption: '‘꾸준함이 생명’ — 러닝 기록 비교' }
+            { file: 'captures/05_jamtoori_0113.png', ts: '1:13', caption: '‘분할매수 1회차 시작 — SCHD+QLD 3억 추가매수’ 게시글', block: 0 },
+            { file: 'captures/05_jamtoori_0153.png', ts: '1:53', caption: '‘추가 매수 계획: 총 3.3억’ 타임라인', block: 0 },
+            { file: 'captures/05_jamtoori_0445.png', ts: '4:45', caption: '‘SCHD, QLD’ 장기 차트 — 큰 돈 투자하기에 괜찮은 시점인가?', block: 2 },
+            { file: 'captures/05_jamtoori_0500.png', ts: '5:00', caption: '‘Exhibit 30: US equity index P/E valuations vs. history’', block: 2 },
+            { file: 'captures/05_jamtoori_0630.png', ts: '6:30', caption: 'SCHD 차트 — 최근 최대 -16% 후 -13%', block: 2 },
+            { file: 'captures/05_jamtoori_1102.png', ts: '11:02', caption: '‘꾸준함이 생명’ — 러닝 기록 비교', block: 4 }
           ]
         }
       ]
@@ -1058,6 +1333,17 @@ const DATA = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
+// 검색어 하이라이트 — 목록 카드에서 검색어가 걸린 부분을 <mark>로 표시
+function highlight(text, tokens) {
+  const raw = String(text == null ? '' : text);
+  if (!tokens || !tokens.length) return esc(raw);
+  const toks = [...new Set(tokens.filter(Boolean))].sort((a, b) => b.length - a.length)
+    .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!toks.length) return esc(raw);
+  const re = new RegExp('(' + toks.join('|') + ')', 'gi');
+  return raw.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join('');
+}
+
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
   set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
@@ -1068,14 +1354,33 @@ const isStar = id => store.get(starKey(id)) === '1';
 const isRead = id => store.get(readKey(id)) === '1';
 
 const ALL_VIDEOS = DATA.playlists.flatMap(p => p.videos);
+const ALL_TAB = '__all__';
 function findVideo(id) { return ALL_VIDEOS.find(v => v.id === id) || null; }
+
+// 카테고리 칩은 영상 데이터에서 자동 생성 — 새 카테고리의 영상이 추가되면 별도 설정 없이 칩이 생긴다.
+const CAT_PALETTE = ['var(--cat-1)', 'var(--cat-2)', 'var(--cat-3)', 'var(--cat-4)', 'var(--cat-5)', 'var(--cat-6)'];
+function allCategories() {
+  const seen = [];
+  ALL_VIDEOS.forEach(v => { if (v.category && !seen.includes(v.category)) seen.push(v.category); });
+  return seen;
+}
 function catColor(name) {
-  const c = DATA.categories.find(x => x.name === name);
-  return c ? c.color : 'var(--quiet)';
+  const c = (DATA.categories || []).find(x => x.name === name);
+  if (c) return c.color;
+  const i = allCategories().indexOf(name);
+  return CAT_PALETTE[(i < 0 ? 0 : i) % CAT_PALETTE.length];
+}
+
+// 발행 연·월 배지 — date('2025.08.24')에서 '2025.08 기준' 생성
+function dateBadgeHTML(v) {
+  const m = String(v.date || '').match(/^(\d{4})[.\-/]?(\d{1,2})/);
+  if (!m) return '';
+  const ym = `${m[1]}.${String(m[2]).padStart(2, '0')}`;
+  return `<span class="date-badge" aria-label="영상 발행 시점 ${ym} 기준"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>${ym} 기준</span>`;
 }
 
 function buildHay(v) {
-  const parts = [v.title, v.channel, v.date, v.length, v.category, v.blurb, v.summary, v.notice || '', v.tags.join(' ')];
+  const parts = [v.title, v.channel, v.date, v.length, v.category, v.blurb, v.summary, (v.keyPoints || []).join(' '), v.notice || '', v.tags.join(' ')];
   v.blocks.forEach(b => {
     parts.push(b.h);
     b.body.forEach(it => {
@@ -1093,9 +1398,10 @@ ALL_VIDEOS.forEach(v => { v._hay = buildHay(v); });
    상태 · DOM 참조
    ========================================================= */
 const state = {
-  playlist: DATA.playlists[0].id,
+  playlist: ALL_TAB,   // 기본 선택: 전체 통합 탭
   query: '',
-  filter: '전체',
+  filter: 'all',       // all | cat:<카테고리> | star | unread
+  sort: 'num',         // num(정리 번호순) | date(발행일 최신순) | length(짧은 영상순)
   detailId: null,
   lbIdx: 0
 };
@@ -1107,6 +1413,7 @@ const chipsEl = document.getElementById('chips');
 const searchInput = document.getElementById('searchInput');
 const clearBtn = document.getElementById('clearSearch');
 const resultLine = document.getElementById('resultLine');
+const sortSelect = document.getElementById('sortSelect');
 const cardList = document.getElementById('cardList');
 const emptyState = document.getElementById('emptyState');
 const emptyTitle = document.getElementById('emptyTitle');
@@ -1123,26 +1430,48 @@ const lbClose = document.getElementById('lbClose');
 const lbPrev = document.getElementById('lbPrev');
 const lbNext = document.getElementById('lbNext');
 
-function currentPlaylist() {
-  return DATA.playlists.find(p => p.id === state.playlist) || DATA.playlists[0];
+function currentVideos() {
+  if (state.playlist === ALL_TAB) return ALL_VIDEOS;
+  const p = DATA.playlists.find(x => x.id === state.playlist);
+  return p ? p.videos : ALL_VIDEOS;
+}
+
+function parseLength(s) {
+  if (!s) return Infinity;
+  const p = String(s).split(':').map(Number);
+  if (p.some(Number.isNaN)) return Infinity;
+  return p.reduce((a, b) => a * 60 + b, 0);
+}
+function parseDate(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+function sortVideos(list) {
+  const out = [...list];
+  const byNum = (a, b) => String(a.num || '').localeCompare(String(b.num || ''), undefined, { numeric: true });
+  if (state.sort === 'date') out.sort((a, b) => parseDate(b.date).localeCompare(parseDate(a.date)) || byNum(a, b));
+  else if (state.sort === 'length') out.sort((a, b) => parseLength(a.length) - parseLength(b.length) || byNum(a, b));
+  else out.sort(byNum);
+  return out;
 }
 
 /* =========================================================
    목록 렌더링
    ========================================================= */
 function renderTabs() {
-  tabsEl.innerHTML = DATA.playlists.map(p => (
-    `<button type="button" class="tab" role="tab" data-pl="${p.id}" aria-selected="${p.id === state.playlist}">` +
-    `${esc(p.label)} <span class="cnt">(${p.videos.length})</span></button>`
+  const tabs = [
+    { id: ALL_TAB, label: '전체', count: ALL_VIDEOS.length },
+    ...DATA.playlists.map(p => ({ id: p.id, label: p.label, count: p.videos.length }))
+  ];
+  tabsEl.innerHTML = tabs.map(t => (
+    `<button type="button" class="tab" role="tab" data-pl="${esc(t.id)}" aria-selected="${t.id === state.playlist}">` +
+    `${esc(t.label)} <span class="cnt">(${t.count})</span></button>`
   )).join('');
 }
 
 function chipItems() {
   return [
-    { key: '전체', label: '전체' },
-    ...DATA.categories.map(c => ({ key: c.name, label: c.name, color: c.color })),
-    { key: '별표', label: '별표' },
-    { key: '안 읽음', label: '안 읽음' }
+    { key: 'all', label: '전체' },
+    ...allCategories().map(name => ({ key: 'cat:' + name, label: name, color: catColor(name) })),
+    { key: 'star', label: '별표만' },
+    { key: 'unread', label: '안 읽음' }
   ];
 }
 function renderChips() {
@@ -1153,10 +1482,11 @@ function renderChips() {
   )).join('');
 }
 
-function cardHTML(v) {
+function cardHTML(v, tokens) {
   const starred = isStar(v.id);
   const read = isRead(v.id);
   const metaBits = [v.channel, v.length, v.date].filter(Boolean).join(' · ');
+  const tk = tokens || [];
   return (
     `<article class="card" data-id="${v.id}">` +
       `<button type="button" class="cover-btn" data-open="${v.id}" aria-label="${esc(v.title)} 상세 보기">` +
@@ -1164,11 +1494,14 @@ function cardHTML(v) {
         `<span class="cover-badge">${esc(v.length)}</span>` +
       `</button>` +
       `<div class="card-body">` +
-        `<div class="kicker"><span class="dot" style="background:${catColor(v.category)}" aria-hidden="true"></span>${esc(v.num)} · ${esc(v.category)}</div>` +
-        `<h2 class="card-title"><button type="button" class="title-btn" data-open="${v.id}">${esc(v.title)}</button></h2>` +
-        `<div class="card-meta">${esc(metaBits)}</div>` +
-        `<p class="card-blurb">${esc(v.blurb)}</p>` +
-        `<div class="card-tags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` +
+        `<div class="kicker-row">` +
+          `<div class="kicker"><span class="dot" style="background:${catColor(v.category)}" aria-hidden="true"></span>${esc(v.num)} · ${esc(v.category)}</div>` +
+          dateBadgeHTML(v) +
+        `</div>` +
+        `<h2 class="card-title"><button type="button" class="title-btn" data-open="${v.id}">${highlight(v.title, tk)}</button></h2>` +
+        `<div class="card-meta">${highlight(metaBits, tk)}</div>` +
+        `<p class="card-blurb">${highlight(v.blurb, tk)}</p>` +
+        `<div class="card-tags">${v.tags.map(t => `<span>${highlight(t, tk)}</span>`).join('')}</div>` +
         `<div class="card-foot">` +
           `<span class="cap-count"><svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>캡처 ${v.captures.length}장</span>` +
           `<div class="toggles">` +
@@ -1184,35 +1517,40 @@ function cardHTML(v) {
 }
 
 function renderList() {
-  const pl = currentPlaylist();
+  const source = currentVideos();
   const rawQ = state.query.trim();
   const tokens = rawQ ? rawQ.toLowerCase().split(/\s+/) : [];
 
-  let list = pl.videos.filter(v => tokens.every(t => v._hay.includes(t)));
-  if (state.filter === '별표') list = list.filter(v => isStar(v.id));
-  else if (state.filter === '안 읽음') list = list.filter(v => !isRead(v.id));
-  else if (state.filter !== '전체') list = list.filter(v => v.category === state.filter);
+  let list = source.filter(v => tokens.every(t => v._hay.includes(t)));
+  if (state.filter === 'star') list = list.filter(v => isStar(v.id));
+  else if (state.filter === 'unread') list = list.filter(v => !isRead(v.id));
+  else if (state.filter.indexOf('cat:') === 0) list = list.filter(v => v.category === state.filter.slice(4));
+  list = sortVideos(list);
 
   // 결과 건수
-  if (!tokens.length && state.filter === '전체') {
-    const caps = pl.videos.reduce((n, v) => n + v.captures.length, 0);
-    resultLine.textContent = pl.videos.length ? `${pl.videos.length}편 · 캡처 ${caps}장` : '0편';
+  if (!tokens.length && state.filter === 'all') {
+    const caps = source.reduce((n, v) => n + v.captures.length, 0);
+    resultLine.textContent = source.length ? `${source.length}편 · 캡처 ${caps}장` : '0편';
   } else {
     const ctx = [];
     if (tokens.length) ctx.push(`‘${rawQ}’ 검색`);
-    if (state.filter !== '전체') ctx.push(state.filter);
+    if (state.filter !== 'all') {
+      const chip = chipItems().find(it => it.key === state.filter);
+      if (chip) ctx.push(chip.label);
+    }
     resultLine.textContent = `${ctx.join(' · ')} · ${list.length}편`;
   }
 
-  cardList.innerHTML = list.map(cardHTML).join('');
+  cardList.innerHTML = list.map(v => cardHTML(v, tokens)).join('');
   cardList.hidden = list.length === 0;
 
   // 빈 상태
   if (list.length === 0) {
     emptyState.hidden = false;
-    if (pl.videos.length === 0) {
-      emptyTitle.textContent = pl.emptyTitle || '아직 비어 있어요';
-      emptyText.textContent = pl.emptyText || '';
+    if (source.length === 0) {
+      const p = DATA.playlists.find(x => x.id === state.playlist);
+      emptyTitle.textContent = (p && p.emptyTitle) || '아직 비어 있어요';
+      emptyText.textContent = (p && p.emptyText) || '새 영상을 정리해 추가하면 여기에 바로 나타납니다.';
       emptyBtn.hidden = true;
     } else {
       emptyTitle.textContent = '조건에 맞는 영상이 없어요';
@@ -1226,7 +1564,7 @@ function renderList() {
 
 function clearSearchAndFilter() {
   state.query = '';
-  state.filter = '전체';
+  state.filter = 'all';
   searchInput.value = '';
   clearBtn.hidden = true;
   renderChips();
@@ -1244,14 +1582,37 @@ function tableHTML(tb) {
     `<table class="tbl" style="min-width:${min}px"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function blockHTML(b) {
+function inlineCapIndices(v, bi, b) {
+  const idxs = [];
+  const caps = v.captures || [];
+  caps.forEach((c, i) => { if (c.block === bi) idxs.push(i); });
+  (b.caps || []).forEach(i => { if (caps[i] && !idxs.includes(i)) idxs.push(i); });
+  return idxs.sort((a, b) => a - b);
+}
+
+function shotHTML(c, i, extraClass) {
+  return (
+    `<figure class="shot${extraClass ? ' ' + extraClass : ''}">` +
+      `<button type="button" class="shot-btn" data-cap="${i}" aria-label="${esc(c.ts + ' ' + c.caption)} 크게 보기">` +
+        `<img src="${c.file}" width="1920" height="1080" loading="lazy" decoding="async" alt="${esc(c.ts + ' ' + c.caption)}">` +
+      `</button>` +
+      `<figcaption><span class="shot-ts">${esc(c.ts)}</span> · ${esc(c.caption)}</figcaption>` +
+    `</figure>`
+  );
+}
+
+function blockHTML(b, bi, v) {
   const parts = b.body.map(it => {
     if (it.t === 'ul') return `<ul class="bullets">${it.items.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`;
     if (it.t === 'table') return tableHTML(it);
     if (it.t === 'note' || it.t === 'p') return `<p class="note-line">${fmt(it.text)}</p>`;
     return '';
   }).join('');
-  return `<section class="block"><h3 class="block-h">${fmt(b.h)}</h3>${parts}</section>`;
+  const capIdxs = inlineCapIndices(v, bi, b);
+  const inline = capIdxs.length
+    ? `<div class="inline-caps">${capIdxs.map(i => shotHTML(v.captures[i], i, 'inline-shot')).join('')}</div>`
+    : '';
+  return `<section class="block"><h3 class="block-h">${fmt(b.h)}</h3>${parts}${inline}</section>`;
 }
 
 function detailHTML(v) {
@@ -1263,31 +1624,50 @@ function detailHTML(v) {
     ))
   ].join('');
   const notice = v.notice ? `<p class="notice">${esc(v.notice)}</p>` : '';
-  const shots = v.captures.map((c, i) => (
-    `<figure class="shot">` +
-      `<button type="button" class="shot-btn" data-cap="${i}" aria-label="${esc(c.ts + ' ' + c.caption)} 크게 보기">` +
-        `<img src="${c.file}" width="1920" height="1080" loading="lazy" decoding="async" alt="${esc(c.ts + ' ' + c.caption)}">` +
-      `</button>` +
-      `<figcaption><span class="shot-ts">${esc(c.ts)}</span> · ${esc(c.caption)}</figcaption>` +
-    `</figure>`
+  const keyPoints = (v.keyPoints || []).length
+    ? `<div class="summary-sub-label">핵심 포인트</div>` +
+      `<ul class="key-points">${v.keyPoints.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`
+    : '';
+  const tags = v.tags && v.tags.length
+    ? `<div class="summary-tags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>`
+    : '';
+  const thumbs = v.captures.map((c, i) => (
+    `<button type="button" class="cap-thumb" data-cap="${i}" aria-label="${esc(c.ts + ' ' + c.caption)} 크게 보기">` +
+      `<img src="${c.file}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` +
+      `<span class="cap-thumb-ts">${esc(c.ts)}</span>` +
+    `</button>`
   )).join('');
+  const overview = v.captures.length
+    ? `<section class="cap-overview" aria-label="전체 캡처 모아보기">` +
+        `<button type="button" class="cap-toggle" id="capToggle" aria-expanded="false" aria-controls="capStrip">` +
+          `<span>전체 캡처 모아보기 <span class="cnt">(${v.captures.length}장)</span></span>` +
+          `<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>` +
+        `</button>` +
+        `<div class="cap-strip" id="capStrip" hidden>${thumbs}</div>` +
+      `</section>`
+    : '';
 
   return (
-    `<div class="kicker"><span class="dot" style="background:${catColor(v.category)}" aria-hidden="true"></span>${esc(v.num)} · ${esc(v.category)}</div>` +
+    `<div class="kicker-row">` +
+      `<div class="kicker"><span class="dot" style="background:${catColor(v.category)}" aria-hidden="true"></span>${esc(v.num)} · ${esc(v.category)}</div>` +
+      dateBadgeHTML(v) +
+    `</div>` +
     `<h2 class="detail-title">${esc(v.title)}</h2>` +
     `<p class="detail-meta">${esc(metaLine)}</p>` +
     `<div class="detail-actions">${actions}</div>` +
-    `<div class="conclusion"><div class="conclusion-label">한 줄 결론</div><p>${esc(v.summary)}</p></div>` +
+    `<section class="summary-box" aria-label="핵심 요약">` +
+      `<div class="summary-label">핵심 요약 · 한 줄 결론</div>` +
+      `<p class="summary-lead">${esc(v.summary)}</p>` +
+      keyPoints +
+      tags +
+    `</section>` +
     notice +
     `<section class="content-card">` +
       `<h2 class="sec-title">핵심 내용</h2>` +
-      v.blocks.map(blockHTML).join('') +
+      v.blocks.map((b, bi) => blockHTML(b, bi, v)).join('') +
     `</section>` +
-    `<section class="gallery-sec">` +
-      `<div class="sec-head"><h2 class="sec-title">핵심 장면</h2><span class="sec-hint">탭해서 크게 보기 · ${v.captures.length}장 (원본 1920×1080)</span></div>` +
-      `<div class="gallery">${shots}</div>` +
-    `</section>` +
-    `<p class="detail-tags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>`
+    overview +
+    `<div class="detail-bottom"><a class="btn-link ghost" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">YouTube 원문 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a></div>`
   );
 }
 
@@ -1550,6 +1930,11 @@ chipsEl.addEventListener('click', e => {
   renderList();
 });
 
+sortSelect.addEventListener('change', () => {
+  state.sort = sortSelect.value;
+  renderList();
+});
+
 searchInput.addEventListener('input', () => {
   state.query = searchInput.value;
   clearBtn.hidden = state.query.length === 0;
@@ -1582,7 +1967,7 @@ cardList.addEventListener('click', e => {
       tg.querySelector('use').setAttribute('href', '#glyph-' + (next ? 'check-circle' : 'circle'));
     }
     // 목록 구성이 바뀌는 필터에서는 다시 그린다
-    if (state.filter === '별표' || state.filter === '안 읽음') renderList();
+    if (state.filter === 'star' || state.filter === 'unread') renderList();
     return;
   }
   const opener = e.target.closest('[data-open]');
@@ -1594,6 +1979,14 @@ cardList.addEventListener('click', e => {
 backBtn.addEventListener('click', backToList);
 
 detailContent.addEventListener('click', e => {
+  const tgl = e.target.closest('#capToggle');
+  if (tgl) {
+    const strip = document.getElementById('capStrip');
+    const open = tgl.getAttribute('aria-expanded') !== 'true';
+    tgl.setAttribute('aria-expanded', String(open));
+    if (strip) strip.hidden = !open;
+    return;
+  }
   const b = e.target.closest('[data-cap]');
   if (b) openLightbox(Number(b.dataset.cap));
 });
@@ -1639,6 +2032,7 @@ window.addEventListener('resize', () => {
    시작
    ========================================================= */
 history.replaceState({ v: 'list' }, '');
+sortSelect.value = state.sort;
 renderTabs();
 renderChips();
 renderList();
