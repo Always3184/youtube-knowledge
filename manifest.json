@@ -1,7 +1,7 @@
 {
   "name": "유튜브 지식 노트",
   "short_name": "지식 노트",
-  "description": "유튜브 투자·재테크 영상 요약과 1080p 핵심 캡처 뷰어",
+  "description": "유튜브 지식 노트 — 영상 요약과 1080p 핵심 캡처 뷰어",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",

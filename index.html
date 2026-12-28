@@ -30,14 +30,17 @@
   --green: #1E7A46;
   --line: #E7E9EE;
   --mark: #FFE58A;
-  --cat-1: #1E7A46;
-  --cat-2: #1F5FA8;
-  --cat-3: #9A5B06;
-  --cat-4: #7A3E9D;
-  --cat-5: #B03A48;
-  --cat-6: #2A7F86;
-  --cat-7: #5E6B1F;
-  --cat-8: #8A3D6E;
+  --cat-1: #1E7A46;   /* 주식 */
+  --cat-2: #1F5FA8;   /* 부동산 */
+  --cat-3: #9A5B06;   /* 재테크 */
+  --cat-4: #7A3E9D;   /* 세금·연금 */
+  --cat-5: #B03A48;   /* 공부·자기계발 */
+  --cat-6: #2A7F86;   /* 생활정보·쇼핑 */
+  --cat-7: #5E6B1F;   /* 건강·다이어트 */
+  --cat-8: #8A3D6E;   /* 사업·창업 */
+  --cat-9: #BF5B17;   /* 시사·상식 */
+  --cat-10: #4E7A24;  /* 요리·레시피 */
+  --cat-11: #3B4FB8;  /* IT·AI */
   --acct-soo: #1F5FA8;
   --acct-soo-bg: #E8F1FB;
   --acct-alr: #7A3E9D;
@@ -59,14 +62,17 @@
     --green: #63D08F;
     --line: rgb(255 255 255 / .12);
     --mark: #E8C547;
-    --cat-1: #63D08F;
-    --cat-2: #7AB8F5;
-    --cat-3: #F2C14E;
-    --cat-4: #C79BF0;
-    --cat-5: #F2909C;
-    --cat-6: #6FD3DA;
-    --cat-7: #C8D36B;
-    --cat-8: #E19BC9;
+    --cat-1: #63D08F;   /* 주식 */
+    --cat-2: #7AB8F5;   /* 부동산 */
+    --cat-3: #F2C14E;   /* 재테크 */
+    --cat-4: #C79BF0;   /* 세금·연금 */
+    --cat-5: #F2909C;   /* 공부·자기계발 */
+    --cat-6: #6FD3DA;   /* 생활정보·쇼핑 */
+    --cat-7: #C8D36B;   /* 건강·다이어트 */
+    --cat-8: #E19BC9;   /* 사업·창업 */
+    --cat-9: #F5956B;   /* 시사·상식 */
+    --cat-10: #A6D47A;  /* 요리·레시피 */
+    --cat-11: #9BA6FF;  /* IT·AI */
     --acct-soo: #7AB8F5;
     --acct-soo-bg: rgb(122 184 245 / .16);
     --acct-alr: #C79BF0;
@@ -987,7 +993,7 @@ mark {
    {
      id:        '01_isa',          // 고유 ID (영문·숫자·_)
      num:       '01',              // 정리 번호 (2자리, 정리 번호순 정렬 기준)
-     category:  '투자·재테크',      // 표준 카테고리 8종 중 하나
+     category:  '주식',            // 표준 카테고리 11종 중 하나
      account:   'c.soo',           // 출처 계정 — 'c.soo' | 'alreadyuse7'
      title:     '영상 제목',
      channel:   '채널명',
@@ -1015,9 +1021,9 @@ mark {
      ]                             //   (block 대신 blocks[i].caps:[캡처 인덱스…]도 가능)
    }
 
-   [표준 카테고리 8종]
-   투자·재테크 / 공부·자기계발 / 생활정보·쇼핑 / 건강·다이어트 /
-   사업·창업 / 시사·상식 / 요리·레시피 / IT·AI
+   [표준 카테고리 11종]
+   주식 / 부동산 / 재테크 / 세금·연금 / 공부·자기계발 /
+   생활정보·쇼핑 / 건강·다이어트 / 사업·창업 / 시사·상식 / 요리·레시피 / IT·AI
 
    [playlist 항목] { id, label, videos:[…], emptyTitle?, emptyText? }
    ========================================================= */
@@ -1054,7 +1060,7 @@ const ALL_TAB = '__all__';
 function findVideo(id) { return ALL_VIDEOS.find(v => v.id === id) || null; }
 
 // 카테고리 칩은 영상 데이터에서 자동 생성 — 새 카테고리의 영상이 추가되면 별도 설정 없이 칩이 생긴다.
-const CAT_PALETTE = ['var(--cat-1)', 'var(--cat-2)', 'var(--cat-3)', 'var(--cat-4)', 'var(--cat-5)', 'var(--cat-6)', 'var(--cat-7)', 'var(--cat-8)'];
+const CAT_PALETTE = ['var(--cat-1)', 'var(--cat-2)', 'var(--cat-3)', 'var(--cat-4)', 'var(--cat-5)', 'var(--cat-6)', 'var(--cat-7)', 'var(--cat-8)', 'var(--cat-9)', 'var(--cat-10)', 'var(--cat-11)'];
 function allCategories() {
   const seen = [];
   (DATA.categories || []).forEach(c => {
