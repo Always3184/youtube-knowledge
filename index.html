@@ -871,6 +871,186 @@ mark {
 }
 .lb-pos, .lb-ts { color: #fff; font-weight: 700; }
 
+/* ---------- 휴지통 ---------- */
+.trash-bar { display: flex; justify-content: flex-end; margin-top: -2px; }
+.trash-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.trash-toggle .glyph { width: 18px; height: 18px; }
+.trash-toggle .cnt { font-weight: 500; opacity: .8; }
+.trash-toggle:active { transform: scale(.97); }
+.trash-toggle[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+.trash-view { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+.trash-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+}
+.trash-count { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.trash-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.trash-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform .12s ease-out;
+}
+.trash-action .glyph { width: 16px; height: 16px; }
+.trash-action.primary { background: var(--key); color: var(--on-key); }
+.trash-action.danger { color: var(--red); }
+.trash-action:disabled { opacity: .45; cursor: default; }
+.trash-action:active:not(:disabled) { transform: scale(.97); }
+.trash-notice { font-size: 12.5px; line-height: 1.55; color: var(--quiet); padding: 0 2px; }
+
+.trash-list { display: flex; flex-direction: column; gap: 10px; }
+.trash-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  min-width: 0;
+}
+.trash-thumb {
+  flex: 0 0 auto;
+  width: 88px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--fill);
+}
+.trash-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.trash-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.trash-kicker { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+.trash-title { font-size: 14.5px; line-height: 1.4; font-weight: 700; letter-spacing: -.005em; }
+.trash-dates { font-size: 12px; line-height: 1.4; color: var(--quiet); }
+.trash-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  margin-top: 4px;
+}
+.dday-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.dday {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dday.warn { color: var(--red); }
+.dday-note { font-size: 12px; color: var(--quiet); white-space: nowrap; }
+.trash-item-actions { display: flex; gap: 6px; margin-left: auto; }
+.trash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform .12s ease-out;
+}
+.trash-btn.restore { background: var(--key); color: var(--on-key); }
+.trash-btn.danger { color: var(--red); }
+.trash-btn:active { transform: scale(.96); }
+
+.purged-block { padding: 14px 16px; border-radius: 16px; background: var(--card); }
+.purged-title { font-size: 14px; font-weight: 700; }
+.purged-title .cnt { font-weight: 500; color: var(--quiet); }
+.purged-note { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+.purged-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.purged-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.purged-info { min-width: 0; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+.purged-info strong { display: block; color: var(--text); font-weight: 600; font-size: 13.5px; }
+
+.copy-fallback {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* 토스트 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--key);
+  color: var(--on-key);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .22);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.toast-msg { min-width: 0; overflow-wrap: anywhere; }
+.toast-sep { opacity: .55; }
+.toast-undo {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 4px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; }
 }
@@ -894,6 +1074,7 @@ mark {
     <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="currentColor"/><path d="M8.3 12.3l2.5 2.5 4.9-5.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8.5 3.5V7M15.5 3.5V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
     <symbol id="glyph-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.3c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3V7M6.5 7l.9 11.3c.1 1 .9 1.7 1.9 1.7h5.4c1 0 1.8-.7 1.9-1.7L17.5 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -909,6 +1090,11 @@ mark {
         <button type="button" id="clearSearch" class="clear-btn" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
       </div>
       <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+      <div class="trash-bar">
+        <button type="button" id="trashToggle" class="trash-toggle" aria-pressed="false" aria-label="휴지통 보기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>휴지통 <span class="cnt" id="trashCnt">(0)</span>
+        </button>
+      </div>
       <div class="result-row">
         <p class="result-line" id="resultLine" aria-live="polite"></p>
         <label class="sort-field">
@@ -922,6 +1108,29 @@ mark {
         </label>
       </div>
     </header>
+
+    <section id="trashView" class="trash-view" aria-label="휴지통" hidden>
+      <div class="trash-tools">
+        <p class="trash-count" id="trashCount"></p>
+        <div class="trash-actions">
+          <button type="button" class="trash-action primary" id="trashCopy">삭제 목록 복사</button>
+          <button type="button" class="trash-action" id="trashRestoreAll">전체 복원</button>
+          <button type="button" class="trash-action danger" id="trashPurgeAll">모두 영구 숨김</button>
+        </div>
+      </div>
+      <p class="trash-notice">휴지통은 이 기기에만 저장돼요. 30일 뒤 이 기기에서 자동 숨김되며, 저장소에서도 30일 뒤 지우려면 목록을 복사해 피클에게 보내 주세요.</p>
+      <div class="trash-list" id="trashList"></div>
+      <div class="empty" id="trashEmpty" hidden>
+        <p class="empty-title">휴지통이 비어 있어요</p>
+        <p class="empty-text">영상 카드나 상세 화면에서 삭제 버튼을 누르면 여기로 옮겨져요.</p>
+      </div>
+      <textarea id="copyFallback" class="copy-fallback" readonly hidden aria-label="복사용 삭제 목록"></textarea>
+      <section class="purged-block" id="purgedBlock" hidden aria-label="영구 숨김 처리된 영상">
+        <h2 class="purged-title">영구 숨김 처리됨 <span class="cnt" id="purgedCnt"></span></h2>
+        <p class="purged-note">일반 목록과 검색에서 완전히 숨겨졌어요. 복원하면 다시 목록에 나타나요.</p>
+        <div class="purged-list" id="purgedList"></div>
+      </section>
+    </section>
 
     <main id="cardList" class="card-grid" aria-label="영상 목록" hidden></main>
 
@@ -977,6 +1186,13 @@ mark {
     </button>
   </div>
   <div class="lb-bottom" id="lbCaption" aria-live="polite"></div>
+</div>
+
+<!-- 토스트 -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-msg" id="toastMsg"></span>
+  <span class="toast-sep" id="toastSep" aria-hidden="true">·</span>
+  <button type="button" class="toast-undo" id="toastUndo" hidden>되돌리기</button>
 </div>
 
 <script>
@@ -1056,6 +1272,74 @@ const readKey = id => 'yt_read_' + id;
 const isStar = id => store.get(starKey(id)) === '1';
 const isRead = id => store.get(readKey(id)) === '1';
 
+/* =========================================================
+   휴지통 — 이 기기 localStorage에만 저장 (30일 뒤 자동 숨김)
+   yk_trash_v1 : { [videoId]: { id, ytId, num, title, category, playlist, playlistLabel, deletedAt } }
+   yk_purged_v1: videoId[]
+   ========================================================= */
+const TRASH_KEY = 'yk_trash_v1';
+const PURGED_KEY = 'yk_purged_v1';
+const TRASH_RETENTION_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function readTrash() {
+  try {
+    const raw = store.get(TRASH_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {};
+  } catch (e) { return {}; }
+}
+function readPurged() {
+  try {
+    const raw = store.get(PURGED_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter(x => typeof x === 'string') : [];
+  } catch (e) { return []; }
+}
+let trashMap = readTrash();
+let purgedIds = readPurged();
+function saveTrash() { store.set(TRASH_KEY, JSON.stringify(trashMap)); }
+function savePurged() { store.set(PURGED_KEY, JSON.stringify(purgedIds)); }
+const isTrashed = id => Object.prototype.hasOwnProperty.call(trashMap, id);
+const isPurged = id => purgedIds.includes(id);
+const isHiddenVideo = id => isTrashed(id) || isPurged(id);
+const trashCount = () => Object.keys(trashMap).length;
+function deletedAtOf(e) {
+  const t = typeof e.deletedAt === 'number' ? e.deletedAt : Date.parse(e.deletedAt);
+  return Number.isFinite(t) ? t : 0;
+}
+const expireAtOf = e => deletedAtOf(e) + TRASH_RETENTION_DAYS * DAY_MS;
+function daysLeftOf(e) { return Math.max(0, Math.ceil((expireAtOf(e) - Date.now()) / DAY_MS)); }
+// 30일 이상 지난 항목은 휴지통에서 영구 숨김 목록으로 자동 이동
+function purgeExpiredTrash() {
+  const now = Date.now();
+  let changed = false;
+  Object.keys(trashMap).forEach(id => {
+    const e = trashMap[id];
+    if (!e || now >= expireAtOf(e)) {
+      delete trashMap[id];
+      if (!purgedIds.includes(id)) purgedIds.push(id);
+      changed = true;
+    }
+  });
+  if (changed) { saveTrash(); savePurged(); }
+  return changed;
+}
+const pad2 = n => String(n).padStart(2, '0');
+function ymd(ms) {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+function ytIdOf(v) {
+  const m = String((v && v.url) || '').match(/[?&]v=([\w-]{6,})/);
+  return m ? m[1] : (v ? v.id : '');
+}
+function playlistOfVideo(id) {
+  if (!DATA) return { id: '', label: '' };
+  const p = DATA.playlists.find(x => x.videos.some(v => v.id === id));
+  return p ? { id: p.id, label: p.label } : { id: '', label: '' };
+}
+
 const ALL_TAB = '__all__';
 function findVideo(id) { return ALL_VIDEOS.find(v => v.id === id) || null; }
 
@@ -1110,6 +1394,7 @@ const state = {
   query: '',
   filter: 'all',       // all | cat:<카테고리> | star | unread
   sort: 'num',         // num(정리 번호순) | date(발행일 최신순) | length(짧은 영상순)
+  trashMode: false,    // 휴지통 보기
   detailId: null,
   lbIdx: 0
 };
@@ -1137,6 +1422,49 @@ const lbZoom = document.getElementById('lbZoom');
 const lbClose = document.getElementById('lbClose');
 const lbPrev = document.getElementById('lbPrev');
 const lbNext = document.getElementById('lbNext');
+const trashToggle = document.getElementById('trashToggle');
+const trashCnt = document.getElementById('trashCnt');
+const trashView = document.getElementById('trashView');
+const trashCountEl = document.getElementById('trashCount');
+const trashList = document.getElementById('trashList');
+const trashEmpty = document.getElementById('trashEmpty');
+const trashCopyBtn = document.getElementById('trashCopy');
+const trashRestoreAllBtn = document.getElementById('trashRestoreAll');
+const trashPurgeAllBtn = document.getElementById('trashPurgeAll');
+const copyFallback = document.getElementById('copyFallback');
+const purgedBlock = document.getElementById('purgedBlock');
+const purgedCnt = document.getElementById('purgedCnt');
+const purgedList = document.getElementById('purgedList');
+const toastEl = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+const toastSep = document.getElementById('toastSep');
+const toastUndo = document.getElementById('toastUndo');
+const searchFieldEl = searchInput.closest('.search-field');
+const resultRowEl = resultLine.closest('.result-row');
+
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+let toastUndoFn = null;
+function hideToast() {
+  toastEl.hidden = true;
+  clearTimeout(toastTimer);
+  toastUndoFn = null;
+}
+function showToast(msg, opts) {
+  opts = opts || {};
+  toastMsg.textContent = msg;
+  toastUndoFn = typeof opts.undo === 'function' ? opts.undo : null;
+  toastUndo.hidden = !toastUndoFn;
+  toastSep.hidden = !toastUndoFn;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, opts.ms || 5000);
+}
+toastUndo.addEventListener('click', () => {
+  const fn = toastUndoFn;
+  hideToast();
+  if (fn) fn();
+});
 
 function currentVideos() {
   if (state.playlist === ALL_TAB) return ALL_VIDEOS;
@@ -1165,14 +1493,22 @@ function sortVideos(list) {
    ========================================================= */
 function renderTabs() {
   if (!DATA) return;
+  const visCount = arr => arr.filter(v => !isHiddenVideo(v.id)).length;
   const tabs = [
-    { id: ALL_TAB, label: '전체', count: ALL_VIDEOS.length },
-    ...DATA.playlists.map(p => ({ id: p.id, label: p.label, count: p.videos.length }))
+    { id: ALL_TAB, label: '전체', count: visCount(ALL_VIDEOS) },
+    ...DATA.playlists.map(p => ({ id: p.id, label: p.label, count: visCount(p.videos) }))
   ];
   tabsEl.innerHTML = tabs.map(t => (
     `<button type="button" class="tab" role="tab" data-pl="${esc(t.id)}" aria-selected="${t.id === state.playlist}">` +
     `${esc(t.label)} <span class="cnt">(${t.count})</span></button>`
   )).join('');
+}
+
+function updateTrashToggle() {
+  const n = trashCount();
+  trashCnt.textContent = `(${n})`;
+  trashToggle.setAttribute('aria-pressed', String(state.trashMode));
+  trashToggle.setAttribute('aria-label', `휴지통 ${n}편 보기`);
 }
 
 function chipItems() {
@@ -1219,6 +1555,8 @@ function cardHTML(v, tokens) {
               `<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span>${starred ? '별표됨' : '별표'}</span></button>` +
             `<button type="button" class="toggle read" data-toggle="read" data-id="${v.id}" aria-pressed="${read}" aria-label="읽음">` +
               `<svg class="glyph" aria-hidden="true"><use href="#glyph-${read ? 'check-circle' : 'circle'}"></use></svg><span>읽음</span></button>` +
+            `<button type="button" class="toggle trash" data-trash="${v.id}" aria-label="휴지통으로 보내기">` +
+              `<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg><span>삭제</span></button>` +
           `</div>` +
         `</div>` +
       `</div>` +
@@ -1228,7 +1566,9 @@ function cardHTML(v, tokens) {
 
 function renderList() {
   if (!DATA) return;
-  const source = currentVideos();
+  if (state.trashMode) { renderTrashView(); return; }
+  const sourceAll = currentVideos();
+  const source = sourceAll.filter(v => !isHiddenVideo(v.id));
   const rawQ = state.query.trim();
   const tokens = rawQ ? rawQ.toLowerCase().split(/\s+/) : [];
 
@@ -1258,10 +1598,14 @@ function renderList() {
   // 빈 상태
   if (list.length === 0) {
     emptyState.hidden = false;
-    if (source.length === 0) {
+    if (sourceAll.length === 0) {
       const p = DATA.playlists.find(x => x.id === state.playlist);
       emptyTitle.textContent = (p && p.emptyTitle) || '아직 비어 있어요';
       emptyText.textContent = (p && p.emptyText) || '새 영상을 정리해 추가하면 여기에 바로 나타납니다.';
+      emptyBtn.hidden = true;
+    } else if (source.length === 0) {
+      emptyTitle.textContent = '표시할 영상이 없어요';
+      emptyText.textContent = `이 목록의 영상 ${sourceAll.length}편이 휴지통에 있거나 숨김 처리됐어요. 휴지통에서 되돌릴 수 있어요.`;
       emptyBtn.hidden = true;
     } else {
       emptyTitle.textContent = '조건에 맞는 영상이 없어요';
@@ -1271,6 +1615,7 @@ function renderList() {
   } else {
     emptyState.hidden = true;
   }
+  updateTrashToggle();
 }
 
 function clearSearchAndFilter() {
@@ -1280,6 +1625,214 @@ function clearSearchAndFilter() {
   clearBtn.hidden = true;
   renderChips();
   renderList();
+}
+
+/* =========================================================
+   휴지통 보내기 · 복원 · 영구 숨김 · 목록 복사
+   ========================================================= */
+function trashVideo(id) {
+  const v = findVideo(id);
+  if (!v && !isTrashed(id)) return null;
+  const pm = playlistOfVideo(id);
+  const wasPurged = isPurged(id);
+  if (wasPurged) { purgedIds = purgedIds.filter(x => x !== id); savePurged(); }
+  if (!isTrashed(id)) {
+    trashMap[id] = {
+      id,
+      ytId: v ? ytIdOf(v) : id,
+      num: v ? v.num : '',
+      title: v ? v.title : id,
+      category: v ? v.category : '',
+      playlist: pm.id,
+      playlistLabel: pm.label,
+      deletedAt: Date.now()
+    };
+    saveTrash();
+  }
+  return { wasPurged };
+}
+
+function undoTrash(id, wasPurged) {
+  if (isTrashed(id)) { delete trashMap[id]; saveTrash(); }
+  if (wasPurged && !isPurged(id)) { purgedIds.push(id); savePurged(); }
+  refreshAfterChange();
+}
+
+function restoreVideo(id) {
+  if (isTrashed(id)) { delete trashMap[id]; saveTrash(); }
+  if (isPurged(id)) { purgedIds = purgedIds.filter(x => x !== id); savePurged(); }
+}
+
+function purgeVideo(id) {
+  if (!isTrashed(id)) return null;
+  const e = trashMap[id];
+  delete trashMap[id];
+  if (!purgedIds.includes(id)) purgedIds.push(id);
+  saveTrash();
+  savePurged();
+  return e;
+}
+
+function handleTrashFromCard(id) {
+  const res = trashVideo(id);
+  if (!res) return;
+  refreshAfterChange();
+  showToast('휴지통으로 보냈어요', { undo: () => undoTrash(id, res.wasPurged) });
+}
+
+function handleTrashFromDetail(id) {
+  const res = trashVideo(id);
+  if (!res) return;
+  state.detailId = null;
+  detailView.hidden = true;
+  listView.hidden = false;
+  if (history.state && history.state.v === 'detail') history.replaceState({ v: 'list' }, '');
+  refreshAfterChange();
+  window.scrollTo(0, savedScroll || 0);
+  showToast('휴지통으로 보냈어요', { undo: () => undoTrash(id, res.wasPurged) });
+}
+
+function syncMode() {
+  const t = state.trashMode;
+  tabsEl.hidden = t;
+  searchFieldEl.hidden = t;
+  chipsEl.hidden = t;
+  resultRowEl.hidden = t;
+  trashView.hidden = !t;
+  if (t) { cardList.hidden = true; emptyState.hidden = true; }
+  updateTrashToggle();
+}
+
+function refreshAfterChange() {
+  purgeExpiredTrash();
+  syncMode();
+  updateTrashToggle();
+  if (!DATA) return;
+  renderTabs();
+  renderChips();
+  renderList();
+}
+
+function trashItemHTML(e) {
+  const v = findVideo(e.id);
+  const label = e.playlistLabel || playlistOfVideo(e.id).label || e.playlist || '';
+  const cat = e.category || (v && v.category) || '';
+  const num = e.num || (v && v.num) || '';
+  const title = e.title || (v && v.title) || e.id;
+  const cover = v && v.cover ? `<img src="${esc(v.cover)}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` : '';
+  const dleft = daysLeftOf(e);
+  const dtext = dleft > 0 ? `D-${dleft}` : 'D-0';
+  const warn = dleft <= 3 ? ' warn' : '';
+  const deleted = ymd(deletedAtOf(e));
+  const expires = ymd(expireAtOf(e));
+  const kicker = [num ? '§' + num : '', cat, label].filter(Boolean).join(' · ');
+  return (
+    `<article class="trash-item" data-id="${esc(e.id)}">` +
+      (cover ? `<div class="trash-thumb">${cover}</div>` : '') +
+      `<div class="trash-body">` +
+        `<div class="trash-kicker">${esc(kicker)}</div>` +
+        `<h3 class="trash-title">${esc(title)}</h3>` +
+        `<p class="trash-dates">삭제 ${esc(deleted)} · ${TRASH_RETENTION_DAYS}일 만료 ${esc(expires)}</p>` +
+        `<div class="trash-foot">` +
+          `<span class="dday-wrap"><span class="dday${warn}">${esc(dtext)}</span><span class="dday-note">${TRASH_RETENTION_DAYS}일 뒤 자동 정리</span></span>` +
+          `<div class="trash-item-actions">` +
+            `<button type="button" class="trash-btn restore" data-restore="${esc(e.id)}">복원</button>` +
+            `<button type="button" class="trash-btn danger" data-purge="${esc(e.id)}">영구 숨김</button>` +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+    `</article>`
+  );
+}
+
+function purgedRowHTML(id) {
+  const v = findVideo(id);
+  const pm = playlistOfVideo(id);
+  const num = v ? v.num : '';
+  const title = v ? v.title : id;
+  const label = pm.label ? `[${pm.label}] ` : '';
+  const yt = v ? ytIdOf(v) : '';
+  const info = `${num ? '§' + num + ' ' : ''}${label}${yt ? '(ID: ' + yt + ')' : ''}`;
+  return (
+    `<div class="purged-row" data-id="${esc(id)}">` +
+      `<div class="purged-info"><strong>${esc(title)}</strong>${esc(info)}</div>` +
+      `<button type="button" class="trash-btn restore" data-purge-restore="${esc(id)}">복원</button>` +
+    `</div>`
+  );
+}
+
+function renderTrashView() {
+  if (!DATA) return;
+  purgeExpiredTrash();
+  const entries = Object.values(trashMap).sort((a, b) => deletedAtOf(b) - deletedAtOf(a));
+  trashCountEl.textContent = `휴지통 ${entries.length}편` + (purgedIds.length ? ` · 영구 숨김 ${purgedIds.length}편` : '');
+  trashList.innerHTML = entries.map(trashItemHTML).join('');
+  trashList.hidden = entries.length === 0;
+  trashEmpty.hidden = entries.length !== 0;
+  trashRestoreAllBtn.disabled = entries.length === 0;
+  trashPurgeAllBtn.disabled = entries.length === 0;
+  trashCopyBtn.disabled = entries.length === 0 && purgedIds.length === 0;
+  purgedBlock.hidden = purgedIds.length === 0;
+  purgedCnt.textContent = `(${purgedIds.length})`;
+  purgedList.innerHTML = purgedIds.map(purgedRowHTML).join('');
+  if (trashCopyBtn.disabled) copyFallback.hidden = true;
+  updateTrashToggle();
+}
+
+function buildTrashCopyText() {
+  const entries = Object.values(trashMap).sort((a, b) => deletedAtOf(a) - deletedAtOf(b));
+  const lines = entries.map(e => {
+    const label = e.playlistLabel || playlistOfVideo(e.id).label || '';
+    const tag = label ? `[${label}] ` : '';
+    const num = e.num ? '§' + e.num + ' ' : '';
+    const yt = e.ytId || '';
+    const idPart = yt ? ` (ID: ${yt})` : '';
+    const title = String(e.title || '').replace(/\s+/g, ' ').trim();
+    return `- ${num}${tag}${title}${idPart} · 삭제 ${ymd(deletedAtOf(e))} · ${TRASH_RETENTION_DAYS}일 만료 ${ymd(expireAtOf(e))}`;
+  });
+  const purgedLines = purgedIds.map(id => {
+    const v = findVideo(id);
+    const pm = playlistOfVideo(id);
+    const tag = pm.label ? `[${pm.label}] ` : '';
+    const num = v && v.num ? '§' + v.num + ' ' : '';
+    const yt = v ? ytIdOf(v) : '';
+    const title = String(v ? v.title : id).replace(/\s+/g, ' ').trim();
+    return `- ${num}${tag}${title}${yt ? ` (ID: ${yt})` : ''} · 영구 숨김`;
+  });
+  let out = `유튜브 지식 노트 삭제 요청 (${entries.length}편)`;
+  out += entries.length ? '\n' + lines.join('\n') : '\n- 없음';
+  if (purgedLines.length) out += `\n\n영구 숨김 처리됨 (${purgedLines.length}편)\n` + purgedLines.join('\n');
+  return out;
+}
+
+async function copyTrashList() {
+  const text = buildTrashCopyText();
+  if (!trashCount() && !purgedIds.length) { showToast('복사할 삭제 목록이 없어요'); return; }
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (err) { ok = false; }
+  if (!ok) {
+    try {
+      copyFallback.value = text;
+      copyFallback.hidden = false;
+      copyFallback.focus();
+      copyFallback.select();
+      ok = document.execCommand('copy');
+    } catch (err) { ok = false; }
+    if (!ok) {
+      copyFallback.hidden = false;
+      copyFallback.focus();
+      copyFallback.select();
+      showToast('복사가 안 됐어요 — 아래 글을 눌러 직접 복사해 주세요', { ms: 6000 });
+      return;
+    }
+  }
+  copyFallback.hidden = true;
+  showToast('삭제 목록을 복사했어요');
 }
 
 /* =========================================================
@@ -1332,7 +1885,8 @@ function detailHTML(v) {
     `<a class="btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">원본 영상 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>`,
     ...(v.extraLinks || []).map(l => (
       `<a class="btn-link ghost" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>`
-    ))
+    )),
+    `<button type="button" class="btn-link ghost detail-trash" data-trash-detail="${esc(v.id)}"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>휴지통으로 보내기</button>`
   ].join('');
   const notice = v.notice ? `<p class="notice">${esc(v.notice)}</p>` : '';
   const keyPoints = (v.keyPoints || []).length
@@ -1663,6 +2217,8 @@ clearBtn.addEventListener('click', () => {
 emptyBtn.addEventListener('click', clearSearchAndFilter);
 
 cardList.addEventListener('click', e => {
+  const trashBtn = e.target.closest('[data-trash]');
+  if (trashBtn) { handleTrashFromCard(trashBtn.dataset.trash); return; }
   const tg = e.target.closest('[data-toggle]');
   if (tg) {
     const id = tg.dataset.id;
@@ -1689,7 +2245,68 @@ cardList.addEventListener('click', e => {
 
 backBtn.addEventListener('click', backToList);
 
+trashToggle.addEventListener('click', () => {
+  if (!DATA) return;
+  state.trashMode = !state.trashMode;
+  refreshAfterChange();
+});
+
+trashView.addEventListener('click', e => {
+  const r = e.target.closest('[data-restore]');
+  if (r) {
+    const id = r.dataset.restore;
+    restoreVideo(id);
+    refreshAfterChange();
+    showToast('목록으로 복원했어요');
+    return;
+  }
+  const p = e.target.closest('[data-purge]');
+  if (p) {
+    const id = p.dataset.purge;
+    const en = trashMap[id];
+    if (!en) return;
+    const name = en.title || id;
+    if (!confirm(`‘${name}’을(를) 영구 숨김 처리할까요?\n일반 목록과 검색에서 완전히 숨겨져요.`)) return;
+    purgeVideo(id);
+    refreshAfterChange();
+    showToast('영구 숨김 처리했어요');
+    return;
+  }
+  const pr = e.target.closest('[data-purge-restore]');
+  if (pr) {
+    restoreVideo(pr.dataset.purgeRestore);
+    refreshAfterChange();
+    showToast('목록으로 복원했어요');
+  }
+});
+
+trashCopyBtn.addEventListener('click', copyTrashList);
+
+trashRestoreAllBtn.addEventListener('click', () => {
+  const n = trashCount();
+  if (!n) return;
+  if (!confirm(`휴지통의 ${n}편을 모두 목록으로 복원할까요?`)) return;
+  trashMap = {};
+  saveTrash();
+  refreshAfterChange();
+  showToast(`${n}편을 모두 복원했어요`);
+});
+
+trashPurgeAllBtn.addEventListener('click', () => {
+  const n = trashCount();
+  if (!n) return;
+  if (!confirm(`휴지통의 ${n}편을 모두 영구 숨김 처리할까요?\n일반 목록과 검색에서 완전히 숨겨져요.`)) return;
+  Object.keys(trashMap).forEach(id => { if (!purgedIds.includes(id)) purgedIds.push(id); });
+  trashMap = {};
+  saveTrash();
+  savePurged();
+  refreshAfterChange();
+  showToast(`${n}편을 모두 영구 숨김 처리했어요`);
+});
+
 detailContent.addEventListener('click', e => {
+  const dtr = e.target.closest('[data-trash-detail]');
+  if (dtr) { handleTrashFromDetail(dtr.dataset.trashDetail); return; }
   const tgl = e.target.closest('#capToggle');
   if (tgl) {
     const strip = document.getElementById('capStrip');
@@ -1731,7 +2348,8 @@ window.addEventListener('keydown', e => {
     else if (e.key === '3') { tx = 0; ty = 0; setScale(3); }
     return;
   }
-  if (e.key === 'Escape' && !detailView.hidden) backToList();
+  if (e.key === 'Escape' && !detailView.hidden) { backToList(); return; }
+  if (e.key === 'Escape' && state.trashMode) { state.trashMode = false; refreshAfterChange(); }
 });
 
 window.addEventListener('resize', () => {
@@ -1763,8 +2381,10 @@ async function loadData() {
     const data = await res.json();
     if (!data || !Array.isArray(data.playlists)) throw new Error('잘못된 데이터');
     applyData(data);
+    purgeExpiredTrash();
     loadingState.hidden = true;
     sortSelect.value = state.sort;
+    syncMode();
     renderTabs();
     renderChips();
     renderList();
