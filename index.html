@@ -1202,7 +1202,9 @@ mark {
    ▸ 영상 데이터는 data/videos.json 에서 fetch 로 불러옵니다.
      새 영상 1편 추가: data/videos.json 의 playlists[...].videos 배열에
      항목 객체 하나만 붙이면 끝입니다. (화면·스크립트 코드는 수정 불필요)
-   ▸ 캡처 파일: captures/ 폴더에 1920×1080 WebP(quality=92) 원본 그대로 저장.
+   ▸ 캡처 파일: 이미지 저장소 Always3184/youtube-media1 의 captures/ 폴더에 1920×1080 WebP(quality=92).
+     경로는 절대 URL(https://always3184.github.io/youtube-media1/captures/…)과
+     상대 경로(captures/…) 둘 다 지원 — 상대 경로는 MEDIA_BASE(youtube-media1) 기준으로 해석됩니다.
    ▸ 탭·카테고리 칩·정렬·개수 표시·라이트박스 순서는 모두 이 데이터에서 자동 계산.
 
    [video 항목]
@@ -1223,7 +1225,7 @@ mark {
      keyPoints: ['핵심 포인트 1', '핵심 포인트 2', '핵심 포인트 3'], // 선택(권장 3줄)
      notice:    '…',               // 선택 — 핵심 요약 아래 안내 문구
      tags:      ['#투자', …],
-     cover:     'captures/01_isa_0217.webp',
+     cover:     'https://always3184.github.io/youtube-media1/captures/01_isa_0217.webp', // 또는 'captures/01_isa_0217.webp'
      blocks: [                     // 본문 섹션 (배열 순서 = 화면 순서)
        { h: '① 소제목', body: [
            { t: 'ul', items: ['**굵게**', …] },
@@ -1251,6 +1253,14 @@ let ALL_VIDEOS = [];
    ========================================================= */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+// 캡처·커버 이미지 경로: 절대 URL(https://…)은 그대로, 상대 경로(captures/…)는 이미지 저장소 기준
+const MEDIA_BASE = 'https://always3184.github.io/youtube-media1/';
+const mediaSrc = p => {
+  const s = String(p == null ? '' : p).trim();
+  if (!s) return '';
+  return /^https?:\/\//i.test(s) ? s : MEDIA_BASE + s.replace(/^\/+/, '');
+};
 
 // 검색어 하이라이트 — 목록 카드에서 검색어가 걸린 부분을 <mark>로 표시
 function highlight(text, tokens) {
@@ -1536,7 +1546,7 @@ function cardHTML(v, tokens) {
   return (
     `<article class="card" data-id="${v.id}">` +
       `<button type="button" class="cover-btn" data-open="${v.id}" aria-label="${esc(v.title)} 상세 보기">` +
-        `<img src="${v.cover}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` +
+        `<img src="${esc(mediaSrc(v.cover))}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` +
         `<span class="cover-badge">${esc(v.length)}</span>` +
       `</button>` +
       `<div class="card-body">` +
@@ -1719,7 +1729,7 @@ function trashItemHTML(e) {
   const cat = e.category || (v && v.category) || '';
   const num = e.num || (v && v.num) || '';
   const title = e.title || (v && v.title) || e.id;
-  const cover = v && v.cover ? `<img src="${esc(v.cover)}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` : '';
+  const cover = v && v.cover ? `<img src="${esc(mediaSrc(v.cover))}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` : '';
   const dleft = daysLeftOf(e);
   const dtext = dleft > 0 ? `D-${dleft}` : 'D-0';
   const warn = dleft <= 3 ? ' warn' : '';
@@ -1858,7 +1868,7 @@ function shotHTML(c, i, extraClass) {
   return (
     `<figure class="shot${extraClass ? ' ' + extraClass : ''}">` +
       `<button type="button" class="shot-btn" data-cap="${i}" aria-label="${esc(c.ts + ' ' + c.caption)} 크게 보기">` +
-        `<img src="${c.file}" width="1920" height="1080" loading="lazy" decoding="async" alt="${esc(c.ts + ' ' + c.caption)}">` +
+        `<img src="${esc(mediaSrc(c.file))}" width="1920" height="1080" loading="lazy" decoding="async" alt="${esc(c.ts + ' ' + c.caption)}">` +
       `</button>` +
       `<figcaption><span class="shot-ts">${esc(c.ts)}</span> · ${esc(c.caption)}</figcaption>` +
     `</figure>`
@@ -1898,7 +1908,7 @@ function detailHTML(v) {
     : '';
   const thumbs = v.captures.map((c, i) => (
     `<button type="button" class="cap-thumb" data-cap="${i}" aria-label="${esc(c.ts + ' ' + c.caption)} 크게 보기">` +
-      `<img src="${c.file}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` +
+      `<img src="${esc(mediaSrc(c.file))}" width="1920" height="1080" loading="lazy" decoding="async" alt="">` +
       `<span class="cap-thumb-ts">${esc(c.ts)}</span>` +
     `</button>`
   )).join('');
@@ -2046,14 +2056,14 @@ function showCapture(i) {
   state.lbIdx = ((i % caps.length) + caps.length) % caps.length;
   const c = caps[state.lbIdx];
   resetView();
-  lbImg.src = c.file;
+  lbImg.src = mediaSrc(c.file);
   lbImg.alt = `${c.ts} ${c.caption}`;
   lbCaption.innerHTML = `<span class="lb-pos">${state.lbIdx + 1} / ${caps.length}</span> · <span class="lb-ts">${esc(c.ts)}</span> · ${esc(c.caption)}`;
   // 이웃 캡처 미리 불러오기
   [state.lbIdx + 1, state.lbIdx - 1].forEach(k => {
     const n = caps[((k % caps.length) + caps.length) % caps.length];
     const pre = new Image();
-    pre.src = n.file;
+    pre.src = mediaSrc(n.file);
   });
 }
 
